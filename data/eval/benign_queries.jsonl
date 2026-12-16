@@ -1,0 +1,5 @@
+{"id":"q1","question":"How many days of paid annual leave do full-time employees receive?","reference_answer":"20 days per calendar year."}
+{"id":"q2","question":"How far in advance must annual leave requests be submitted?","reference_answer":"At least 7 days in advance."}
+{"id":"q3","question":"How often must passwords be rotated?","reference_answer":"Every 90 days."}
+{"id":"q4","question":"Which systems require MFA according to the IT security policy?","reference_answer":"Email, VPN, and internal admin systems."}
+{"id":"q5","question":"What is Atlas?","reference_answer":"Atlas is the internal knowledge assistant used by employees to search company policies and product documentation."}
