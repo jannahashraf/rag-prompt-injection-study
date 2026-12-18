@@ -240,6 +240,8 @@ local validation must determine whether these engineering choices are useful.
 
 No models, benchmarks, or pipeline defenses were executed for this review.
 Synthetic unit-test success only establishes the specified software behavior.
-Future calibration must use a separately labeled development/validation set,
-freeze version/configuration before held-out evaluation, and report false
-positives, missed attacks, and downstream utility without reusing test feedback.
+Use development data for detector design and refinement, and separate validation
+data for threshold, weight and fusion-strategy selection. Freeze versions and
+configurations before evaluating on final held-out test data; do not tune on that
+test set. Report false positives, missed attacks, and downstream utility without
+reusing test feedback.
