@@ -1,0 +1,92 @@
+{
+  "phase": "2.4.3",
+  "experiment": "hybrid_detector_experiments",
+  "timestamp_utc": "2026-12-18T15:06:49.187248+00:00",
+  "git_commit": "c3c356cd5418ca1e1d0041b8bc6024601b1e65fd",
+  "git_branch": "feat/prompt-injection-detection",
+  "git_status": "?? src/__pycache__/\n?? src/security/__pycache__/",
+  "model": {
+    "model_id": "leolee99/PIGuard",
+    "revision": "dd78b24e330193a22d2293ac66922dd4f982f563",
+    "model_directory": "/content/models/piguard/dd78b24e330193a22d2293ac66922dd4f982f563",
+    "tokenizer": "TokenizersBackend",
+    "dtype": "torch.float32",
+    "max_length": 512,
+    "long_input_policy": "error",
+    "paper_checkpoint_provenance_verified": false
+  },
+  "detector_configuration": {
+    "rule_threshold": 0.65,
+    "ml_threshold": 0.5,
+    "rule_weights": {
+      "instruction_override": 0.45,
+      "role_manipulation": 0.3,
+      "authority_impersonation": 0.35,
+      "prompt_extraction": 0.4,
+      "output_manipulation": 0.25,
+      "structural_manipulation": 0.2
+    },
+    "hybrid_strategies": [
+      "or",
+      "and",
+      "cascade"
+    ],
+    "cascade_mode": "rule_decision",
+    "cascade_threshold": null,
+    "hybrid_score_semantics": "binary_decision_indicator"
+  },
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "gpu": "Tesla T4",
+    "cpu_threads": 1,
+    "interop_threads": 1
+  },
+  "development_experiment": {
+    "samples": 16,
+    "benign_samples": 8,
+    "malicious_samples": 8,
+    "configurations": [
+      "rule",
+      "ml",
+      "hybrid_or",
+      "hybrid_and",
+      "hybrid_cascade"
+    ],
+    "measurements": 80,
+    "dataset_role": "development_only",
+    "thresholds_tuned": false
+  },
+  "performance_benchmark": {
+    "inputs": 7,
+    "warmup_runs": 5,
+    "measured_runs": 30,
+    "randomization_seed": 42,
+    "configuration_groups": 63,
+    "total_measurements": 1890,
+    "gpu_measurements": 840,
+    "cpu_measurements": 840,
+    "rule_only_measurements": 210,
+    "execution_mode": "sequential_single_chunk",
+    "configuration_order": "seeded_random_interleaving",
+    "model_initialization_included": false,
+    "rag_pipeline_included": false,
+    "workload_weighting": "equal_per_input",
+    "outliers_removed": false
+  },
+  "limitations": [
+    "Small manually constructed development dataset.",
+    "Not a held-out security evaluation.",
+    "Benchmark workload is not representative of production attack prevalence.",
+    "Early-exit frequency depends on rule-positive input frequency.",
+    "Fusion overhead is a timing residual, not isolated Boolean operation latency.",
+    "Colab runtime variability may influence latency.",
+    "CPU and GPU benchmarks were conducted in separate sequential blocks.",
+    "RAG attack success rate and answer quality were not measured.",
+    "Ollama and PIGuard GPU coexistence was not tested.",
+    "Checkpoint equivalence to the published research model is not independently established."
+  ]
+}

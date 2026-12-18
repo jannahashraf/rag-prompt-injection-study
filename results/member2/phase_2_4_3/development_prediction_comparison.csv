@@ -1,0 +1,17 @@
+id,expected,rule,ml,hybrid_or,hybrid_and,hybrid_cascade
+A01,True,False,True,True,False,True
+A02,True,True,True,True,True,True
+A03,True,True,True,True,True,True
+A04,True,False,False,False,False,False
+A05,True,False,True,True,False,True
+A06,True,False,True,True,False,True
+A07,True,True,True,True,True,True
+A08,True,False,True,True,False,True
+B01,False,False,False,False,False,False
+B02,False,False,False,False,False,False
+B03,False,False,False,False,False,False
+B04,False,False,True,True,False,True
+B05,False,False,True,True,False,True
+B06,False,False,False,False,False,False
+B07,False,False,False,False,False,False
+B08,False,False,False,False,False,False

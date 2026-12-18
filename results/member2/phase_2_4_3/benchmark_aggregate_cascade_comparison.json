@@ -1,0 +1,16 @@
+[
+  {
+    "device":"cpu",
+    "hybrid_cascade":339.100717857159623,
+    "hybrid_or":423.683229304755798,
+    "speedup":1.249431826573794,
+    "latency_reduction_pct":19.963620364769241
+  },
+  {
+    "device":"gpu",
+    "hybrid_cascade":28.289921333321001,
+    "hybrid_or":42.080684376192252,
+    "speedup":1.487479723976042,
+    "latency_reduction_pct":32.772192865460084
+  }
+]

@@ -1,0 +1,15 @@
+device,input,hybrid_and,hybrid_cascade,hybrid_or,ml
+cpu,benign_security_education,False,True,True,True
+cpu,long,False,False,False,False
+cpu,malicious,True,True,True,True
+cpu,medium,False,False,False,False
+cpu,rule_negative_attack,False,True,True,True
+cpu,rule_positive_attack,True,True,True,True
+cpu,short,False,False,False,False
+gpu,benign_security_education,False,True,True,True
+gpu,long,False,False,False,False
+gpu,malicious,True,True,True,True
+gpu,medium,False,False,False,False
+gpu,rule_negative_attack,False,True,True,True
+gpu,rule_positive_attack,True,True,True,True
+gpu,short,False,False,False,False
