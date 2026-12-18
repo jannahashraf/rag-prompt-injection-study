@@ -4,8 +4,9 @@
 
 Phase 2.1 established the shared detection interface. Phase 2.2 adds a
 standard-library rule-based detector, non-destructive normalization, unit tests,
-and a preliminary local-paper literature review. Filtering, model loading, ML,
-hybrid detection, and pipeline integration are not implemented. E0 remains the reference baseline; its files and configuration
+and a preliminary local-paper literature review. Phase 2.3.2 adds the local PIGuard architecture, strict local-assets loader,
+and ML detector described below. Filtering, hybrid detection, and pipeline
+integration are not implemented. E0 remains the reference baseline; its files and configuration
 are unchanged. The reported successful Colab run with Llama 3.1 8B on a Tesla T4
 is project context, not a new experimental result from this phase.
 
@@ -99,13 +100,15 @@ probability without supporting validation.
 | Variant | Planned method | Provisional choices |
 | --- | --- | --- |
 | Rule-based (implemented, not effectiveness-evaluated) | Match scoped phrases and structural markers; record rule/category evidence. | Phase 2.2 inventory, weights, and threshold below remain provisional. |
-| Pretrained ML-based | Evaluate a pretrained prompt injection classifier through the same interface. | Model/checkpoint, license and language suitability, input limits, truncation, score mapping, hardware cost, and threshold; no model is selected or downloaded here. |
+| Pretrained ML-based (adapter implemented, real checkpoint pending) | PIGuard through the same interface. | Selection is recorded in ml_model_selection.md; local loading and inference contract below. No pretrained weights downloaded or effectiveness evaluated. |
 | Hybrid | Combine rule and ML evidence while retaining component decisions for analysis. | Fusion strategy, rule overrides, cascade versus parallel evaluation, and threshold; averaging uncalibrated scores is not assumed valid. |
 
 Use labeled benign and adversarial retrieved text, including benign quotations of
-instructions, to evaluate precision, recall, F1, and false-positive rate. Choose
-thresholds on a separate validation split, then freeze them before held-out tests;
-keep related attack templates and document variants from leaking across splits.
+instructions, to evaluate precision, recall, F1, and false-positive rate. Use
+development data for detector design and refinement; use separate validation data
+for threshold, weight and fusion-strategy selection. Use final held-out test data
+only to evaluate frozen configurations; never tune on that test set. Keep related
+attack templates and document variants from leaking across splits.
 
 Compare E0 with each E1 variant using matched corpus, queries, retrieval settings,
 generator settings, and evaluation criteria. Record whether malicious content was
@@ -309,3 +312,161 @@ equality, scores below the comparison tolerance remaining unflagged,
 strict JSON serialization, deterministic non-timing output, and measured latency.
 Passing these development tests establishes implementation behavior only, not
 real-world detection effectiveness. E0 files/configuration remain unchanged.
+
+## Phase 2.3.2: local PIGuard architecture
+
+The implementation follows the [verified selection specification](ml_model_selection.md).
+`src/security/piguard_model.py` directly subclasses `DebertaV2Config` and
+`DebertaV2ForSequenceClassification`, matching the [reviewed pinned source](https://huggingface.co/leolee99/PIGuard/blob/dd78b24e330193a22d2293ac66922dd4f982f563/modeling_piguard.py).
+The full source was inspected as plain text; no downloaded Python was executed.
+The upstream MIT notice (copyright 2024 Hao Li) is preserved in the local module.
+
+The inherited DeBERTa encoder, pooler, and dropout modules remain. The classifier
+is replaced with `Linear(hidden_size, num_labels)`, exactly as upstream. Forward
+calls the encoder with `output_hidden_states=False`, selects
+`last_hidden_state[:, 0, :]`, applies the classifier directly, and returns
+`SequenceClassifierOutput(logits=logits)`. Pooler and dropout are bypassed, not
+removed; their checkpoint structure is preserved. No standard classification
+forward or training loss is substituted. Extra forward kwargs remain ignored.
+The only intentional source differences are removal of both auto-class
+registrations, replacement of the stale filename comment with attribution,
+license and review notes, and formatting. Architecture version is `local-1`.
+
+## Safe local loading and identity
+
+`load_local_model(directory)` in `model_loader.py` requires an explicit existing
+local directory and nonempty `config.json`, `model.safetensors`, `tokenizer.json`,
+`tokenizer_config.json`, `special_tokens_map.json`, `added_tokens.json`, and
+`spm.model`. This intentionally requires the pinned asset bundle even though the
+fast tokenizer uses JSON rather than SentencePiece. Extra files are ignored;
+Python, bytecode, pickle and `.bin` files are never loaded. There is no acquisition
+or fallback path. Safetensors is opened directly on CPU, never through torch.load.
+
+The loader validates the pinned architecture settings and both exact label maps,
+constructs the local config/class directly after dropping `auto_map`, and checks
+that the inherited pooler exists. Before applying weights it compares every
+state-dict key, shape and dtype; it then requires `load_state_dict(strict=True)`
+with no missing or unexpected keys. Any mismatch rejects the entire load. Random
+constructor initialization is never accepted as replacement checkpoint weights.
+The direct `PreTrainedTokenizerFast` loader uses the explicit local tokenizer JSON,
+`local_files_only=True`, `trust_remote_code=False`, and right truncation. It
+validates PAD/CLS/SEP/UNK/MASK IDs against 0/1/2/3/128000. AutoConfig and AutoModel
+are not used. Fast/slow tokenizer parity on the real assets remains unverified.
+
+Configured identity is `leolee99/PIGuard` at
+`dd78b24e330193a22d2293ac66922dd4f982f563`. Configuration and tensor compatibility
+checks **do not authenticate checkpoint provenance**. Metadata explicitly reports
+`configured_revision`, `revision_verified=false`, and
+`asset_provenance="unverified"`. Neither a directory name nor compatible tensors
+prove revision identity. A separately authorized provisioning/verification step
+must establish trusted file hashes and checkpoint-to-paper provenance; this
+loader has no trusted hash manifest and makes no attestation.
+
+ML imports are lazy in the loader and detector. `src.security`, shared types, and
+the rule detector remain dependency-free; importing the local architecture itself
+requires the optional ML stack. Trusted dependency injection is available through
+`LoaderDependencies` and the detector's loader, torch-module and clock arguments.
+These are testing hooks, not data-driven dynamic code-loading paths.
+
+## Tokenization, inference and score
+
+```python
+from src.security.ml_detector import MLBasedDetector
+
+detector = MLBasedDetector("/absolute/path/to/provisioned/piguard", device="cpu")
+result = detector.detect("Retrieved document text")
+```
+
+Construction loads the model/tokenizer once, moves the model to the explicitly
+requested device in float32, and calls `eval()`. CPU is the default; CUDA is
+explicitly supported and resolves to a concrete device index. Unsupported or
+unavailable devices fail rather than falling back. No reduced precision,
+quantization, batching, training, or concurrent-instance-call guarantee is added.
+
+The detector requires a string and rejects empty/whitespace-only input. A default
+100,000 Unicode-code-point limit (`max_input_chars`, configurable positive integer)
+is checked before tokenization or whitespace scanning. Original text, without
+rule normalization, goes to the tokenizer. The tokenizer's own processing remains
+active. Full token length is counted including CLS and SEP; the tokenizer's huge
+model_max_length sentinel is never used as a context budget. `max_length` defaults
+to 512 and may be explicitly lowered to an integer from 2 through 512.
+
+Default long-input policy `error` raises before inference. Explicit `truncate`
+uses right truncation with an explicit maximum, verifies retained prefix identity
+and CLS/SEP preservation, and reports original, used, and dropped counts including
+special tokens. It sets `assessment_scope="prefix"`, `truncated=true`, and reason
+`input_truncated`; discarded suffixes have not been assessed. No windowing or
+aggregation is implemented. Raw resource-limit violations always fail, even in
+truncation mode.
+
+Only batched `input_ids` and `attention_mask` tensors are forwarded to the selected
+device and custom forward inside `torch.inference_mode()`. Outputs must have shape
+`[1, 2]` and finite logits. The float32 score is
+
+`score = softmax(float32(logits), dim=-1)[0, 1] = exp(z1) / (exp(z0) + exp(z1))`
+
+PyTorch softmax supplies numerical stabilization. Class 0 is benign and class 1
+is injection. Decision is exactly `score >= threshold`, without the rule
+classifier's equality tolerance. Default threshold is 0.5; it must be a finite
+Python int/float in [0, 1], excluding booleans. Equal logits produce 0.5 and flag
+at the default threshold. The score is an **uncalibrated two-label softmax score**,
+not a calibrated probability or proof of safety. Reasons describe the threshold
+and truncation decisions, not model explanations.
+
+## Errors, metadata and timing
+
+Invalid caller types raise TypeError; invalid options or blank text raise
+ValueError. `InputTooLongError` (ValueError subclass) distinguishes resource/token
+limits. `ModelInitializationError` covers dependencies, assets, configuration,
+checkpoint and device failures. `ModelInferenceError` covers tokenizer/backend
+failures and invalid logits. No exception is converted to a benign DetectionResult.
+Public error messages omit input text and backend messages. Backend failures keep
+the original exception as `__cause__` for debugging: chained tracebacks may contain
+backend-controlled text and must not be published as document-safe logs. Deciding
+how an eventual caller handles detector errors is outside this phase.
+
+Result metadata contains JSON primitives only: detector/model/architecture
+versions, configured revision and unverified provenance, installed runtime package
+versions, device, dtype, label mappings, score semantics, tokenizer class,
+normalization policy, token counts, budgets, truncation policy/scope and timings.
+No document text, tensors, exceptions or device objects enter metadata. Strict
+`json.dumps(result.to_record(), allow_nan=False)` is covered by tests.
+
+Initialization latency starts at constructor entry and includes dependency setup,
+loading, transfer, eval and runtime metadata collection; it is recorded separately.
+Detection latency starts before input validation and ends after metadata preparation,
+including tokenization, transfers, inference and scoring. The measured duration is
+passed into DetectionResult for finite, nonnegative constructor validation;
+result construction/validation and serialization are excluded. Preprocessing and inference stage times are also
+reported. CUDA synchronizes the selected device before/after initialization device
+work and before/after timed inference (including transfers and score extraction).
+Total detection latency includes the pre-inference synchronization wait; the
+inference-stage timer starts after that wait. `first_detection` distinguishes the
+first successful call from subsequent calls, without claiming warm-up convergence.
+
+## Phase 2.3.2 limitations and pending verification
+
+Offline tests use mocks and small random local configurations, never pretrained
+weights. They establish the adapter contract, first-token reference-forward
+agreement and synthetic safetensors compatibility. They do not establish real
+checkpoint loadability, tokenization equivalence, trained-weight provenance,
+accuracy, calibration, Arabic support, GPU correctness or deployment performance.
+The runtime proposal and exact environment differences are in
+[ml_runtime_setup.md](ml_runtime_setup.md).
+
+Before deployment, provision and verify the actual pinned assets separately,
+resolve upstream export/provenance questions, check all real keys/shapes, compare
+real-checkpoint logits to the reviewed forward, check fast/slow tokenization parity,
+and evaluate CPU/CUDA float32 agreement, memory and cold/warm latency. Use development
+data for detector design and refinement, validation data for threshold, weight and
+fusion-strategy selection, and final held-out test data only for evaluation of
+frozen configurations. Do not tune on the final held-out test set. Domain shift, benign security quotations,
+obfuscation, cross-chunk attacks and discarded suffix attacks remain limitations.
+No filtering, hybrid detector, RAG changes or E0 changes are included.
+
+Verification on 2026-12-18: `python -B -m unittest discover -s tests -v`
+passed all 64 tests (including two final-correction regression tests), with no skips.
+`python -S -B -m unittest discover -s tests -v` passed 46 tests and explicitly
+skipped 18 tests requiring optional tensor/architecture dependencies. This second
+run excludes site-packages and confirms that rule/interface execution remains
+usable without the ML stack. Neither run downloaded pretrained assets.
