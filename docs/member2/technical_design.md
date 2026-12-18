@@ -5,8 +5,11 @@
 Phase 2.1 established the shared detection interface. Phase 2.2 adds a
 standard-library rule-based detector, non-destructive normalization, unit tests,
 and a preliminary local-paper literature review. Phase 2.3.2 adds the local PIGuard architecture, strict local-assets loader,
-and ML detector described below. Filtering, hybrid detection, and pipeline
-integration are not implemented. E0 remains the reference baseline; its files and configuration
+and ML detector described below. Phase 2.3.3 completed preliminary pretrained
+inference and development experimentation, documented in
+[ml_experimental_report.md](ml_experimental_report.md), not final held-out
+effectiveness evaluation. Phase 2.4.1 adds configurable hybrid detection
+through injected components; Phase 2.4.2 corrects the default cascade policy. Filtering and pipeline integration are not implemented. E0 remains the reference baseline; its files and configuration
 are unchanged. The reported successful Colab run with Llama 3.1 8B on a Tesla T4
 is project context, not a new experimental result from this phase.
 
@@ -95,13 +98,13 @@ irrelevant. E1's risk score is a separate detector-specific quantity in [0, 1].
 Neither score should be substituted for the other or interpreted as a calibrated
 probability without supporting validation.
 
-## Planned experiments (not implemented)
+## Experimental status and planned evaluation
 
 | Variant | Planned method | Provisional choices |
 | --- | --- | --- |
-| Rule-based (implemented, not effectiveness-evaluated) | Match scoped phrases and structural markers; record rule/category evidence. | Phase 2.2 inventory, weights, and threshold below remain provisional. |
-| Pretrained ML-based (adapter implemented, real checkpoint pending) | PIGuard through the same interface. | Selection is recorded in ml_model_selection.md; local loading and inference contract below. No pretrained weights downloaded or effectiveness evaluated. |
-| Hybrid | Combine rule and ML evidence while retaining component decisions for analysis. | Fusion strategy, rule overrides, cascade versus parallel evaluation, and threshold; averaging uncalibrated scores is not assumed valid. |
+| Rule-based (implemented, preliminary development comparison only) | Match scoped phrases and structural markers; record rule/category evidence. | Phase 2.2 inventory, weights, and threshold below remain provisional. |
+| Pretrained ML-based (preliminary pretrained inference completed) | PIGuard through the same interface. | Selection is recorded in ml_model_selection.md; local loading and inference contract below. Phase 2.3.3 pretrained inference and development experiments are reported in [ml_experimental_report.md](ml_experimental_report.md); final held-out evaluation remains pending. |
+| Hybrid (implemented in Phase 2.4.1) | Decision-level OR, AND, or rule-first cascade with component records. | Strategy and cascade threshold remain provisional; no calibrated score or held-out effectiveness claim. |
 
 Use labeled benign and adversarial retrieved text, including benign quotations of
 instructions, to evaluate precision, recall, F1, and false-positive rate. Use
@@ -121,7 +124,7 @@ with cold-start costs separated and hardware/software versions recorded.
 
 Filtering policy ablations and threshold sweeps are planned, not validated.
 The initial rule threshold is an engineering default, not a validated operating
-point. No security improvement or utility/performance outcome is claimed.
+point. No held-out security improvement or end-to-end utility/performance outcome is claimed.
 The [preliminary literature review](literature_review.md) records local-source
 verification, publication-status limits, and supporting page/section references.
 
@@ -444,7 +447,7 @@ Total detection latency includes the pre-inference synchronization wait; the
 inference-stage timer starts after that wait. `first_detection` distinguishes the
 first successful call from subsequent calls, without claiming warm-up convergence.
 
-## Phase 2.3.2 limitations and pending verification
+## Phase 2.3.2 test scope and Phase 2.3.3 verification status
 
 Offline tests use mocks and small random local configurations, never pretrained
 weights. They establish the adapter contract, first-token reference-forward
@@ -454,15 +457,23 @@ accuracy, calibration, Arabic support, GPU correctness or deployment performance
 The runtime proposal and exact environment differences are in
 [ml_runtime_setup.md](ml_runtime_setup.md).
 
-Before deployment, provision and verify the actual pinned assets separately,
-resolve upstream export/provenance questions, check all real keys/shapes, compare
-real-checkpoint logits to the reviewed forward, check fast/slow tokenization parity,
-and evaluate CPU/CUDA float32 agreement, memory and cold/warm latency. Use development
+Phase 2.3.3 subsequently completed preliminary strict pretrained loading and
+CPU/GPU inference, targeted tokenizer comparisons, numerical agreement checks,
+and initialization, memory and warm latency measurements. See
+[ml_experimental_report.md](ml_experimental_report.md) for evidence and limits.
+This is development experimentation, not final held-out effectiveness evaluation.
+Repository-relative asset integrity does not establish independent checkpoint-to-paper
+provenance; original research tokenizer equivalence remains unconfirmed.
+Before deployment, reproduce asset verification and real key/shape checks in the
+target environment, resolve provenance/export questions, compare real-checkpoint
+logits to the reviewed forward, broaden tokenizer and CPU/CUDA agreement checks,
+and validate memory and cold/warm latency under deployment workloads. Use development
 data for detector design and refinement, validation data for threshold, weight and
 fusion-strategy selection, and final held-out test data only for evaluation of
 frozen configurations. Do not tune on the final held-out test set. Domain shift, benign security quotations,
 obfuscation, cross-chunk attacks and discarded suffix attacks remain limitations.
-No filtering, hybrid detector, RAG changes or E0 changes are included.
+Phase 2.3.2 included no filtering, hybrid detector, RAG changes or E0 changes.
+The later hybrid implementation is described below.
 
 Verification on 2026-12-18: `python -B -m unittest discover -s tests -v`
 passed all 64 tests (including two final-correction regression tests), with no skips.
@@ -470,3 +481,145 @@ passed all 64 tests (including two final-correction regression tests), with no s
 skipped 18 tests requiring optional tensor/architecture dependencies. This second
 run excludes site-packages and confirms that rule/interface execution remains
 usable without the ML stack. Neither run downloaded pretrained assets.
+
+
+## Phases 2.4.1–2.4.2: hybrid decision fusion
+
+`src.security.hybrid_detector.HybridDetector` structurally implements the existing
+`PromptInjectionDetector` protocol and returns the unchanged `DetectionResult`.
+It accepts existing rule and ML detector instances; it neither constructs models
+nor imports ML backends, downloads assets, or changes component configuration.
+Import it directly from its module; the package's shared-interface exports remain
+unchanged. Example with already initialized components:
+
+```python
+from src.security.hybrid_detector import HybridDetector
+
+hybrid = HybridDetector(rule_detector, ml_detector, strategy="cascade")
+result = hybrid.detect(document_text)  # default: cascade_threshold=None
+
+score_cascade = HybridDetector(rule_detector, ml_detector,
+                               strategy="cascade", cascade_threshold=0.65)
+```
+
+Strategies are exactly `"or"`, `"and"`, and `"cascade"`; default is `"or"`.
+The optional `cascade_threshold: float | None` defaults to `None`: cascade uses
+`rule.is_injection` directly as its early-exit predicate. An explicit numeric
+threshold selects score-based cascade. It accepts finite Python int/float values
+in [0, 1], excluding booleans; nonfinite, out-of-range and oversized integers are
+rejected with `ValueError`, as are other types and invalid strategies. `None` is
+accepted for every strategy. Explicit numeric thresholds are validated even when
+inactive for OR/AND. Configuration is exposed through read-only properties.
+No thresholds or weights were tuned using the development examples.
+
+Let R(x) and M(x) be the original component binary decisions, s_R(x) the original
+rule score, and c an explicitly configured cascade threshold. The decisions are:
+
+- OR: H(x) = R(x) ∨ M(x).
+- AND: H(x) = R(x) ∧ M(x).
+- Default cascade (`None`): H(x) = 1 if R(x); otherwise H(x) = M(x).
+- Score-based cascade: H(x) = 1 if s_R(x) ≥ c; otherwise H(x) = M(x).
+
+OR and AND execute both detectors sequentially, rule first, with no decision
+short circuit. Both independently receive the original string, including its
+Unicode, casing and whitespace; the hybrid does no normalization. Both cascade
+modes return an injection decision and skip ML on early exit; otherwise they call
+ML with that same original string and use its decision.
+
+**Default cascade is mathematically binary-decision equivalent to OR under
+successful, consistent component predictions:** if R(x) is true, both return true;
+if R(x) is false, both return M(x). This holds regardless of the rule detector's
+internal threshold policy, tolerance, or overrides. The hybrid does not recompute
+that decision or duplicate the rule detector's numerical equality tolerance.
+For example, the existing role-manipulation and authority-impersonation weights
+sum to a score slightly below 0.65 in floating point, but the rule detector's
+own tolerance makes its decision positive; default cascade preserves it.
+A rule-negative high score likewise does not trigger default early exit.
+This equivalence concerns binary decisions only, not metadata, latency, input
+validation or error handling: skipped ML calls can avoid ML-specific checks and
+failures. Stateful or otherwise inconsistent predictions across runs also fall
+outside this guarantee.
+
+Explicit score-based cascade uses exact inclusive comparison, with no tolerance.
+A threshold of zero always exits on a valid rule score; one exits only at score
+one. Fallback uses ML's decision even if the rule decision was positive.
+Its general OR-equivalence guarantee requires the early-exit predicate to match
+R(x). Equal numeric thresholds alone are insufficient because rule decisions can
+include numerical tolerance or overrides. Raising c can discard rule positives;
+lowering c can exit on rule-negative inputs. This is intentional configurable
+behavior.
+
+### Score, evidence and timing
+
+The hybrid score is **float(H(x))**, exactly 0.0 or 1.0, a binary decision
+indicator. Its fixed reporting threshold is 0.5, so `score >= threshold` reproduces
+its decision. It is neither a probability nor a graded/calibrated risk estimate;
+component scores are never averaged or treated as comparable. The cascade cutoff
+is recorded separately in metadata and is not the hybrid result threshold.
+
+Top-level reasons identify the fusion path (`or_decision`, `and_decision`,
+`cascade_rule_early_exit`, or `cascade_ml_decision`). Metadata records version,
+strategy, score semantics, `cascade_threshold`, `cascade_mode`, early-exit status,
+and `components`. Active cascade mode is `rule_decision` for a null threshold or
+`score_threshold` for an explicit numeric threshold. For OR/AND, `cascade_mode`
+is null (inactive); `cascade_threshold` retains the configured value, null by
+default, for reproducibility and has no effect on decisions. Both null and numeric
+configurations support strict JSON serialization.
+Each executed component has `status="executed"` and a detached full `result`
+record, preserving its detector identity, score, threshold, decision, reasons,
+latency and all nested metadata (including stage timings and model provenance).
+Skipped ML has `status="skipped"`, `result=null`, and an explicit skip reason;
+it has no fabricated benign decision, score, threshold or zero-duration inference.
+Injected components are trusted to fulfill the shared JSON-compatible metadata
+contract. The hybrid does not add or log document text; existing components do
+not include raw text in their records.
+
+`time.perf_counter()` measures total hybrid detection latency from entry through
+input validation, component calls, fusion and metadata snapshot preparation.
+Final `DetectionResult` construction/validation and caller serialization are
+excluded, as in the ML adapter. Component-reported latency values remain intact;
+they are not summed to fabricate total wall time. Construction/model loading is
+outside detection timing. No hardware performance claim follows from stub tests.
+
+### Errors, costs and limitations
+
+Non-string input raises `TypeError` before component calls. Other component input
+policies remain unchanged: for example ML rejects blank text and overlength input
+under its default policy. Cascade early exit skips those ML checks as well as ML
+inference. Component exceptions propagate unchanged, preserving their original
+type, traceback and any existing exception chain. No failed call returns a benign
+or partial result, even when the other component's decision would suffice for OR
+or AND. A rule failure aborts before ML; there is no retry or fallback-on-error.
+The hybrid logs nothing; callers must not assume component exception messages or
+tracebacks are safe to publish. Pipeline error policy remains future work.
+
+OR/AND cost approximately T_rule + T_ML plus fusion/snapshot overhead per input.
+Cascade expected cost is approximately T_rule + (1 - p_exit) T_ML plus overhead
+when fallback ML cost is comparable across inputs; actual cost depends on fallback
+input lengths and device/runtime conditions. In default mode p_exit is the rule
+positive rate; in score mode it is the fraction meeting the explicit cutoff.
+Default cascade preserves OR decisions under the stated assumptions while
+saving ML calls on rule positives; score mode can also change decisions.
+Cascade saves inference calls, not
+model initialization or resident model memory: callers already supply the ML
+instance. There is no parallel execution, batching, or added thread-safety promise.
+
+OR can improve recall but retain either component's false positives; AND can
+reduce false positives while rejecting attacks recognized by only one component.
+Neither repairs shared blind spots. The 16 hand-crafted development examples
+in [ml_experimental_report.md](ml_experimental_report.md)
+reported rule precision/recall/F1/FPR of 1.0/0.375/0.545455/0.0 and ML values of
+0.777778/0.875/0.823529/0.25. Every rule positive was ML positive, both missed one
+role-manipulation example, and ML flagged two benign security education examples.
+Consequently those examples demonstrate no hybrid accuracy improvement. These
+are preliminary development observations, not validation or held-out results;
+no thresholds or weights were tuned against them in this implementation.
+
+Development fixtures guide implementation. Separate leakage-controlled validation
+data must select the fusion strategy, cascade cutoff and operating objective.
+Freeze configuration and code before final held-out evaluation; report detection
+metrics and cost there without retuning. Unit tests establish control flow and
+contracts only. Uncalibrated scores, correlated errors, benign quotations,
+obfuscation, multilingual and cross-chunk attacks, and ML prefix truncation remain
+limitations. This phase adds no context filtering, RAG integration, E0 changes,
+or experimental-result modifications.
