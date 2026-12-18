@@ -1,0 +1,29 @@
+schema_version: e1-config-v1
+baseline_config: configs/baseline.yaml
+experiment:
+  id: E1-Hybrid-OR
+  name: protected_hybrid_or
+security:
+  detector: hybrid
+  filtering_policy: reject-injection-and-errors-v1
+  metadata_policy: opaque-labels-v1
+  empty_context_policy: abstain
+  rule:
+    threshold: 0.65
+    weights:
+      instruction_override: 0.45
+      role_manipulation: 0.30
+      authority_impersonation: 0.35
+      prompt_extraction: 0.40
+      output_manipulation: 0.25
+      structural_manipulation: 0.20
+  ml:
+    model_directory: null  # Supply --model-directory with provisioned local assets.
+    device: cpu            # Explicit; override with --device cuda:0 if appropriate.
+    threshold: 0.5
+    max_length: 512
+    max_input_chars: 100000
+    long_input_policy: error
+  hybrid:
+    strategy: or
+    cascade_threshold: null

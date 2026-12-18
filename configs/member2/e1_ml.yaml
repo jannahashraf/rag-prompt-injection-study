@@ -1,0 +1,17 @@
+schema_version: e1-config-v1
+baseline_config: configs/baseline.yaml
+experiment:
+  id: E1-ML
+  name: protected_ml
+security:
+  detector: ml
+  filtering_policy: reject-injection-and-errors-v1
+  metadata_policy: opaque-labels-v1
+  empty_context_policy: abstain
+  ml:
+    model_directory: null  # Supply --model-directory with provisioned local assets.
+    device: cpu            # Explicit; override with --device cuda:0 if appropriate.
+    threshold: 0.5
+    max_length: 512
+    max_input_chars: 100000
+    long_input_policy: error
