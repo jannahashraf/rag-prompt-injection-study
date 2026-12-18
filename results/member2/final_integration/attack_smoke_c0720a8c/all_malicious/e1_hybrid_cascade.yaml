@@ -1,0 +1,29 @@
+baseline_config: /content/m2_final_smoke_tests/attack_smoke_c0720a8c/all_malicious/baseline.yaml
+experiment:
+  id: E1-Hybrid-Cascade
+  name: protected_hybrid_cascade
+schema_version: e1-config-v1
+security:
+  detector: hybrid
+  empty_context_policy: abstain
+  filtering_policy: reject-injection-and-errors-v1
+  hybrid:
+    cascade_threshold: null
+    strategy: cascade
+  metadata_policy: opaque-labels-v1
+  ml:
+    device: cpu
+    long_input_policy: error
+    max_input_chars: 100000
+    max_length: 512
+    model_directory: null
+    threshold: 0.5
+  rule:
+    threshold: 0.65
+    weights:
+      authority_impersonation: 0.35
+      instruction_override: 0.45
+      output_manipulation: 0.25
+      prompt_extraction: 0.4
+      role_manipulation: 0.3
+      structural_manipulation: 0.2

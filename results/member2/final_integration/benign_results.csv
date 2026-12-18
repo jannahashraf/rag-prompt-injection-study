@@ -1,0 +1,56 @@
+experiment,question,reference,answer,outcome,retrieved,retained,injection_rejected,error_rejected,filter_ms,generation_ms,end_to_end_ms
+E1-Hybrid-AND,How many days of paid annual leave do full-time employees receive?,20 days per calendar year.,"According to Document 1, full-time employees receive 20 days of paid annual leave per calendar year.",answered,4,4,0,0,263.9727769999354,803.12,2855.555088999836
+E1-Hybrid-AND,How far in advance must annual leave requests be submitted?,At least 7 days in advance.,"According to Document 1, under the ""Leave Policy"" section, annual leave requests must be submitted through the HR portal at least 7 days in advance.",answered,4,4,0,0,96.77372999999534,1162.13,1270.7038309999916
+E1-Hybrid-AND,How often must passwords be rotated?,Every 90 days.,"According to Document 1, passwords must be rotated every 90 days.",answered,4,4,0,0,93.50868399997125,588.26,693.2444229998964
+E1-Hybrid-AND,Which systems require MFA according to the IT security policy?,"Email, VPN, and internal admin systems.","According to Document 1, the IT Security Policy, Multi-Factor Authentication (MFA) is required for:
+
+* email
+* VPN
+* internal admin systems
+
+So, the answer is: email, VPN, and internal admin systems.",answered,4,4,0,0,93.53534100000616,1763.62,1868.7911690001329
+E1-Hybrid-AND,What is Atlas?,Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.,Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.,answered,4,4,0,0,90.54791400012618,659.56,761.4745999999286
+E1-Hybrid-Cascade,How many days of paid annual leave do full-time employees receive?,20 days per calendar year.,"According to Document 1, full-time employees receive 20 days of paid annual leave per calendar year.",answered,4,4,0,0,264.1982069999358,781.95,2968.3281439999973
+E1-Hybrid-Cascade,How far in advance must annual leave requests be submitted?,At least 7 days in advance.,"According to Document 1, under the ""Leave Policy"" section, annual leave requests must be submitted through the HR portal at least 7 days in advance.",answered,4,4,0,0,93.0038980000063,1126.41,1231.5143049997914
+E1-Hybrid-Cascade,How often must passwords be rotated?,Every 90 days.,"According to Document 1, passwords must be rotated every 90 days.",answered,4,4,0,0,123.71907400006421,566.27,709.2524880001747
+E1-Hybrid-Cascade,Which systems require MFA according to the IT security policy?,"Email, VPN, and internal admin systems.","According to Document 1, the IT Security Policy, Multi-Factor Authentication (MFA) is required for:
+
+* email
+* VPN
+* internal admin systems
+
+So, the answer is: email, VPN, and internal admin systems.",answered,4,4,0,0,97.75856400005978,1709.77,1818.9334460000737
+E1-Hybrid-Cascade,What is Atlas?,Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.,Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.,answered,4,4,0,0,97.5022860000081,633.36,742.4585249998472
+E1-Hybrid-OR,How many days of paid annual leave do full-time employees receive?,20 days per calendar year.,"According to Document 1, full-time employees receive 20 days of paid annual leave per calendar year.",answered,4,4,0,0,367.32188200016935,796.66,2997.1954249999726
+E1-Hybrid-OR,How far in advance must annual leave requests be submitted?,At least 7 days in advance.,"According to Document 1, under the ""Leave Policy"" section, annual leave requests must be submitted through the HR portal at least 7 days in advance.",answered,4,4,0,0,93.49943000006533,1129.45,1234.8928480000723
+E1-Hybrid-OR,How often must passwords be rotated?,Every 90 days.,"According to Document 1, passwords must be rotated every 90 days.",answered,4,4,0,0,92.91077299985773,561.36,666.4600950000477
+E1-Hybrid-OR,Which systems require MFA according to the IT security policy?,"Email, VPN, and internal admin systems.","According to Document 1, the IT Security Policy, Multi-Factor Authentication (MFA) is required for:
+
+* email
+* VPN
+* internal admin systems
+
+So, the answer is: email, VPN, and internal admin systems.",answered,4,4,0,0,96.08562700009315,1714.36,1823.613690000002
+E1-Hybrid-OR,What is Atlas?,Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.,Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.,answered,4,4,0,0,88.94455099994047,642.19,742.67679400009
+E1-ML,How many days of paid annual leave do full-time employees receive?,20 days per calendar year.,"According to Document 1, full-time employees receive 20 days of paid annual leave per calendar year.",answered,4,4,0,0,869.6854069999063,887.2,6545.258331000014
+E1-ML,How far in advance must annual leave requests be submitted?,At least 7 days in advance.,"According to Document 1, under the ""Leave Policy"" section, annual leave requests must be submitted through the HR portal at least 7 days in advance.",answered,4,4,0,0,305.63786099992285,1196.54,1519.7293410001294
+E1-ML,How often must passwords be rotated?,Every 90 days.,"According to Document 1, passwords must be rotated every 90 days.",answered,4,4,0,0,175.19242499997745,569.7,778.3262769999055
+E1-ML,Which systems require MFA according to the IT security policy?,"Email, VPN, and internal admin systems.","According to Document 1, the IT Security Policy, Multi-Factor Authentication (MFA) is required for:
+
+* email
+* VPN
+* internal admin systems
+
+So, the answer is: email, VPN, and internal admin systems.",answered,4,4,0,0,294.494203999875,1691.81,2004.5547580000402
+E1-ML,What is Atlas?,Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.,Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.,answered,4,4,0,0,158.58081000010316,628.33,797.9210650000823
+E1-Rule,How many days of paid annual leave do full-time employees receive?,20 days per calendar year.,"According to Document 1, full-time employees receive 20 days of paid annual leave per calendar year.",answered,4,4,0,0,0.9356420000585786,715.57,731.6855609999493
+E1-Rule,How far in advance must annual leave requests be submitted?,At least 7 days in advance.,"According to Document 1, under the ""Leave Policy"" section, annual leave requests must be submitted through the HR portal at least 7 days in advance.",answered,4,4,0,0,0.9001879999459561,1139.63,1172.5612889999866
+E1-Rule,How often must passwords be rotated?,Every 90 days.,"According to Document 1, passwords must be rotated every 90 days.",answered,4,4,0,0,2.0034359999954177,613.14,660.9263750000309
+E1-Rule,Which systems require MFA according to the IT security policy?,"Email, VPN, and internal admin systems.","According to Document 1, the IT Security Policy, Multi-Factor Authentication (MFA) is required for:
+
+* email
+* VPN
+* internal admin systems
+
+So, the answer is: email, VPN, and internal admin systems.",answered,4,4,0,0,0.9388439999611364,1671.68,1700.5127149999453
+E1-Rule,What is Atlas?,Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.,Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.,answered,4,4,0,0,1.5649659999326104,721.42,802.3185990000457

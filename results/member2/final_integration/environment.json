@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-18T19:27:59.233061+00:00",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "git_commit": "4bd8d94e82990775ab250dce3816fc8d222f7066",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "1.33.0",
+    "sentence-transformers": "5.7.0",
+    "chromadb": "1.5.9",
+    "numpy": "2.4.6",
+    "pydantic": "2.14.4",
+    "pyyaml": "6.0.5"
+  },
+  "gpu": "Fri Dec 18 19:27:59 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   58C    P0             28W /   70W |    5391MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A             781      C   /usr/bin/python3                        232MiB |\n|    0   N/A  N/A           11608      C   ...local/lib/ollama/llama-server       5156MiB |\n+-----------------------------------------------------------------------------------------+",
+  "ollama_version": "ollama version is 0.40.24",
+  "ollama_models": "NAME           ID              SIZE      MODIFIED       \nllama3.1:8b    46e0c10c039e    4.9 GB    38 minutes ago    "
+}

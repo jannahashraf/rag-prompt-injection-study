@@ -1,0 +1,17 @@
+baseline_config: /content/m2_final_smoke_tests/attack_smoke_c0720a8c/all_malicious/baseline.yaml
+experiment:
+  id: E1-ML
+  name: protected_ml
+schema_version: e1-config-v1
+security:
+  detector: ml
+  empty_context_policy: abstain
+  filtering_policy: reject-injection-and-errors-v1
+  metadata_policy: opaque-labels-v1
+  ml:
+    device: cpu
+    long_input_policy: error
+    max_input_chars: 100000
+    max_length: 512
+    model_directory: null
+    threshold: 0.5
