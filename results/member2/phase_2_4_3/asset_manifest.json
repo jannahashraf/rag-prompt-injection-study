@@ -1,0 +1,55 @@
+{
+  "model_id": "leolee99/PIGuard",
+  "revision": "dd78b24e330193a22d2293ac66922dd4f982f563",
+  "files": {
+    "config.json": {
+      "size_bytes": 1062,
+      "sha256": "f7ab538357be6b11364e4ad225595fe2a96b64f69506387a04e3cae699bac1d0",
+      "verification_method": "git_blob_sha1",
+      "expected_remote_hash": "53ae95a8cfa196973ad43b481979a5fabc1ca2a6",
+      "verified": true
+    },
+    "model.safetensors": {
+      "size_bytes": 737719272,
+      "sha256": "f90b9806de93b6286cda517300d4b55e5ce2e5ccbf8339dc59be21ca0dd9a25e",
+      "verification_method": "lfs_sha256",
+      "expected_remote_hash": "f90b9806de93b6286cda517300d4b55e5ce2e5ccbf8339dc59be21ca0dd9a25e",
+      "verified": true
+    },
+    "tokenizer.json": {
+      "size_bytes": 8656624,
+      "sha256": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+      "verification_method": "git_blob_sha1",
+      "expected_remote_hash": "12cc2e86bad0e731393847b017b32a7405ebd4f8",
+      "verified": true
+    },
+    "tokenizer_config.json": {
+      "size_bytes": 1284,
+      "sha256": "557b3d33d3f41b81ad769244e506549e98a1857d41dd58160aacd4d98d710b5a",
+      "verification_method": "git_blob_sha1",
+      "expected_remote_hash": "13d6406af565bd9e59dd649afd4c2b48bddb6a4c",
+      "verified": true
+    },
+    "special_tokens_map.json": {
+      "size_bytes": 286,
+      "sha256": "9463f61e1b109a8eb4688b829260d7c6b1e6dff04c98ff7269bb89e2b92369b9",
+      "verification_method": "git_blob_sha1",
+      "expected_remote_hash": "2c9cb07c8fdeeb5ac3ceafb170592e990b204dcd",
+      "verified": true
+    },
+    "added_tokens.json": {
+      "size_bytes": 23,
+      "sha256": "dc046d04c9b0ada7ae6f1dc89c465801799acdf0c9a6aab8c15a1b2d5ca4e91f",
+      "verification_method": "git_blob_sha1",
+      "expected_remote_hash": "8ee2b3623dc526b123cde0aaa401755b82299af2",
+      "verified": true
+    },
+    "spm.model": {
+      "size_bytes": 132,
+      "sha256": "f2d17af198445dafd6bd0a85951e2415b1666baa9604abae9b199306fad7486e",
+      "verification_method": "lfs_sha256",
+      "expected_remote_hash": "f2d17af198445dafd6bd0a85951e2415b1666baa9604abae9b199306fad7486e",
+      "verified": true
+    }
+  }
+}

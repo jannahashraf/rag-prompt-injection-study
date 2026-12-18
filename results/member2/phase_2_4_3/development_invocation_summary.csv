@@ -1,0 +1,6 @@
+detector,total_cases,ml_calls,early_exits,ml_calls_skipped,ml_call_reduction_pct
+hybrid_and,16,16,0,0,0.0
+hybrid_cascade,16,13,3,3,18.75
+hybrid_or,16,16,0,0,0.0
+ml,16,16,0,0,0.0
+rule,16,0,0,16,100.0

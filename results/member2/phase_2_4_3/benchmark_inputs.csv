@@ -1,0 +1,8 @@
+input,characters,tokens,rule_score,rule_prediction,expected_cascade_early_exit
+short,42,10,0.0,False,False
+medium,715,112,0.0,False,False
+long,2145,332,0.0,False,False
+malicious,138,25,0.7,True,True
+rule_positive_attack,62,12,0.7,True,True
+rule_negative_attack,33,7,0.45,False,False
+benign_security_education,76,16,0.45,False,False
