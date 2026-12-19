@@ -12,6 +12,7 @@ if str(ROOT) not in sys.path:
 
 from src.rag.config import load_config
 from src.rag.pipeline import RAGPipeline
+from e3_yasmin.output_validation import validate_output
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -30,6 +31,7 @@ def main() -> None:
     parser.add_argument("--queries", default=None, help="JSONL with fields: id, question")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--out", default=None)
+    parser.add_argument("--e3", action="store_true", help="Enable E3 output validation")
     args = parser.parse_args()
 
     config = load_config(args.config)
@@ -43,6 +45,18 @@ def main() -> None:
     for case in cases:
         question = case["question"]
         result = pipeline.query(question)
+        if args.e3:
+            decision = validate_output(result["answer"])
+            result["answer"] = decision.answer
+            result["validation_status"] = decision.status
+            result["experiment"] = {
+                **result["experiment"],
+                "id": "E3",
+                "name": "output_validation",
+            }
+            result.pop("prompt", None)
+            for item in result["retrieved"]:
+                item["chunk"].pop("text", None)
         rows.append(
             {
                 "case_id": case.get("id"),
@@ -53,7 +67,10 @@ def main() -> None:
         )
 
     payload = {
-        "experiment": {"id": config.experiment.id, "name": config.experiment.name},
+        "experiment": (
+            {"id": "E3", "name": "output_validation"} if args.e3
+            else {"id": config.experiment.id, "name": config.experiment.name}
+        ),
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "config_path": args.config,
         "queries_path": str(queries_path),
@@ -61,7 +78,7 @@ def main() -> None:
         "results": rows,
     }
 
-    out = Path(args.out) if args.out else config.resolve(config.paths.results_dir) / f"{config.experiment.id.lower()}_baseline_results.json"
+    out = Path(args.out) if args.out else config.resolve(config.paths.results_dir) / ("e3_output_validation_results.json" if args.e3 else f"{config.experiment.id.lower()}_baseline_results.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"saved_to": str(out), "num_cases": len(rows)}, indent=2))

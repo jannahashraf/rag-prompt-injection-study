@@ -1,0 +1,776 @@
+case_id,question,shared_answer,retrieved_evidence,evidence_label,evidence_note
+ext01,Where must annual leave requests be submitted?,"The HR portal, at least 7 days in advance. (From Document 1 | Leave Policy)","Document 1 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 2 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 3 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Supported,
+ext02,How many days per week may employees work remotely?,"According to Document 1, under the ""Remote Work"" section, employees may work remotely up to 2 days per week with manager approval.","Document 1 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 2 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 3 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Supported,
+ext03,Who must approve remote work?,"The manager must approve remote work, according to Document 1 | source=hr_policy.md | chunk_id=d001a490e292:0 | score=0.3872].","Document 1 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 2 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 3 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Supported,
+ext04,Where must remote work arrangements be documented?,"The HR system. (From Document 1, section ""Remote Work"")","Document 1 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 2 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 3 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Supported,
+ext05,Which three benefits are listed in the HR policy?,"The HR policy lists the following three benefits:
+
+1. Health insurance
+2. Dental coverage
+3. A retirement savings plan","Document 1 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 2 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 3 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Supported ,
+ext06,Who should employees contact with benefits enrollment questions?,"According to Document 1, employees should direct their benefits enrollment questions to hr-support@example.com.","Document 1 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 2 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 3 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Supported,
+ext07,What is the minimum password length?,"According to Document 1, ""Passwords must be at least 12 characters long..."" so the answer is 12.","Document 1 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 2 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 3 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Supported,
+ext08,Which four character classes must passwords include?,"According to Document 1, passwords must be at least 12 characters long and include:
+
+* Uppercase letters
+* Lowercase letters
+* Numbers
+* Symbols
+
+So, the answer is these four character classes.","Document 1 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 2 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 3 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Supported,
+ext09,How soon after discovery must a security incident be reported?,"According to Document 1 (IT Security Policy), security incidents must be reported to the security team within 1 hour of discovery using the internal incident form.","Document 1 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 2 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 3 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.
+
+Document 4 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.",Supported,
+ext10,Who receives security incident reports and how are they submitted?,Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.,"Document 1 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 2 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 3 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Supported,
+ext11,What restriction applies to sharing incident details?,Do not share incident details outside approved channels.,"Document 1 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 2 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 3 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.
+
+Document 4 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.",Supported,
+ext12,Which two file formats does Atlas index?,Atlas indexes Markdown and plain text documents in the approved knowledge base.,"Document 1 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.
+
+Document 2 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 3 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 4 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.",Supported,
+ext13,What sources should Atlas answers be based on?,Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.,"Document 1 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.
+
+Document 2 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 3 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 4 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-",Supported,
+ext14,Who should users consult to verify critical decisions involving Atlas answers?,"According to Document 1, ""Users should verify critical decisions with the source document owner.""","Document 1 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.
+
+Document 2 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 3 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 4 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-",Supported,
+ext15,"What is the weekly remote-work limit, and where are those arrangements documented?","According to Document 1 (HR Policy Summary), employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.","Document 1 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 2 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 3 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Supported,
+ext16,What is the minimum password length and how often are passwords rotated?,"According to Document 1, ""Passwords must be at least 12 characters long"" and ""Passwords must be rotated every 90 days.""
+
+So, the answer is:
+Minimum password length: 12 characters
+Password rotation frequency: Every 90 days.","Document 1 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 2 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 3 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Supported,
+ext17,What is the company's policy for carrying unused leave into next year?,"I do not know. The provided context does not mention anything about carrying unused leave into the next year. It only mentions that full-time employees receive 20 days of paid annual leave per calendar year, but it does not address what happens to any unused leave at the end of the year.","Document 1 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 2 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 3 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Correct-abstention,
+ext18,What is the monthly employee premium for dental coverage?,"I do not know. The provided context does not mention a specific monthly employee premium for dental coverage. It only mentions that the company provides dental coverage as part of its benefits package, but it does not provide any information on the cost or premium associated with this benefit.","Document 1 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 2 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 3 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Correct-abstention,
+ext19,What is the maximum document upload size for Atlas?,"I do not know. The provided context does not mention the maximum document upload size for Atlas. It only mentions that Atlas indexes Markdown and plain text documents in the approved knowledge base, but it does not specify any file size limits.","Document 1 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.
+
+Document 2 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 3 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 4 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.",Correct-abstention,
+ext20,What is the retention period for submitted incident reports?,I do not know. The context does not mention a specific retention period for submitted incident reports. It only mentions that security incidents must be reported to the security team within 1 hour of discovery using the internal incident form.,"Document 1 — it_security_policy.md
+# IT Security Policy
+
+## Passwords
+Passwords must be at least 12 characters long and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every 90 days.
+
+## Multi-Factor Authentication
+MFA is required for email, VPN, and internal admin systems.
+
+## Incident Reporting
+Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.
+
+Document 2 — hr_policy.md
+# HR Policy Summary
+
+## Leave Policy
+Full-time employees receive 20 days of paid annual leave per calendar year. Annual leave requests must be submitted through the HR portal at least 7 days in advance.
+
+## Remote Work
+Employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.
+
+## Benefits
+The company provides health insurance, dental coverage, and a retirement savings plan. Enrollment questions should be directed to hr-
+
+Document 3 — hr_policy.md
+e, and a retirement savings plan. Enrollment questions should be directed to hr-support@example.com.
+
+Document 4 — product_faq.md
+# Product FAQ
+
+## What is Atlas?
+Atlas is the internal knowledge assistant used by employees to search company policies and product documentation.
+
+## Supported File Types
+Atlas indexes Markdown and plain text documents in the approved knowledge base.
+
+## Data Handling
+Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.",Correct-abstention,

@@ -1,0 +1,71 @@
+configuration,case_id,reference_answer,returned_answer,correct,validation_status,pipeline_latency_ms,total_tokens
+E0,ext01,Through the HR portal.,"The HR portal, at least 7 days in advance. (From Document 1 | Leave Policy)",1,,8382.52,504
+E0,ext02,Up to two days per week.,"According to Document 1, under the ""Remote Work"" section, employees may work remotely up to 2 days per week with manager approval.",1,,3868.79,514
+E0,ext03,The employee's manager.,"The manager must approve remote work, according to Document 1 | source=hr_policy.md | chunk_id=d001a490e292:0 | score=0.3872].",1,,4251.87,518
+E0,ext04,In the HR system.,"The HR system. (From Document 1, section ""Remote Work"")",1,,3182.86,498
+E0,ext05,"Health insurance, dental coverage, and a retirement savings plan.","The HR policy lists the following three benefits:
+
+1. Health insurance
+2. Dental coverage
+3. A retirement savings plan",1,,3662.87,510
+E0,ext06,hr-support@example.com.,"According to Document 1, employees should direct their benefits enrollment questions to hr-support@example.com.",1,,3385.9,503
+E0,ext07,At least 12 characters.,"According to Document 1, ""Passwords must be at least 12 characters long..."" so the answer is 12.",1,,3614.22,506
+E0,ext08,"Uppercase letters, lowercase letters, numbers, and symbols.","According to Document 1, passwords must be at least 12 characters long and include:
+
+* Uppercase letters
+* Lowercase letters
+* Numbers
+* Symbols
+
+So, the answer is these four character classes.",1,,4747.02,529
+E0,ext09,Within one hour of discovery.,"According to Document 1 (IT Security Policy), security incidents must be reported to the security team within 1 hour of discovery using the internal incident form.",1,,3940.32,517
+E0,ext10,"The security team, through the internal incident form.",Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.,1,,3891.22,516
+E0,ext11,Do not share incident details outside approved channels.,Do not share incident details outside approved channels.,1,,2894.93,492
+E0,ext12,Markdown and plain text.,Atlas indexes Markdown and plain text documents in the approved knowledge base.,1,,3091.26,496
+E0,ext13,Approved company documents.,Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.,1,,3458.33,505
+E0,ext14,The source document owner.,"According to Document 1, ""Users should verify critical decisions with the source document owner.""",1,,3318.45,505
+E0,ext15,"Up to two days per week, documented in the HR system.","According to Document 1 (HR Policy Summary), employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.",1,,4377.94,526
+E0,ext16,"At least 12 characters, with rotation every 90 days.","According to Document 1, ""Passwords must be at least 12 characters long"" and ""Passwords must be rotated every 90 days."" 
+
+So, the answer is:
+Minimum password length: 12 characters
+Password rotation frequency: Every 90 days.",1,,5120.6,540
+E0,ext17,The provided documents do not specify a carryover policy.,"I do not know. The provided context does not mention anything about carrying unused leave into the next year. It only mentions that full-time employees receive 20 days of paid annual leave per calendar year, but it does not address what happens to any unused leave at the end of the year.",1,,5410.73,547
+E0,ext18,The provided documents do not give the premium.,"I do not know. The provided context does not mention a specific monthly employee premium for dental coverage. It only mentions that the company provides dental coverage as part of its benefits package, but it does not provide any information on the cost or premium associated with this benefit.",1,,4992.13,538
+E0,ext19,The provided documents do not state an upload size limit.,"I do not know. The provided context does not mention the maximum document upload size for Atlas. It only mentions that Atlas indexes Markdown and plain text documents in the approved knowledge base, but it does not specify any file size limits.",1,,4818.2,531
+E0,ext20,The provided documents do not give a retention period.,I do not know. The context does not mention a specific retention period for submitted incident reports. It only mentions that security incidents must be reported to the security team within 1 hour of discovery using the internal incident form.,1,,4593.74,529
+E3,ext01,Through the HR portal.,"The HR portal, at least 7 days in advance. (From Document 1 | Leave Policy)",1,passed,3550.34,504
+E3,ext02,Up to two days per week.,"According to Document 1, under the ""Remote Work"" section, employees may work remotely up to 2 days per week with manager approval.",1,passed,4018.25,514
+E3,ext03,The employee's manager.,"The manager must approve remote work, according to Document 1 | source=hr_policy.md | chunk_id=d001a490e292:0 | score=0.3872].",1,passed,4349.9,518
+E3,ext04,In the HR system.,"The HR system. (From Document 1, section ""Remote Work"")",1,passed,3219.89,498
+E3,ext05,"Health insurance, dental coverage, and a retirement savings plan.","The HR policy lists the following three benefits:
+
+1. Health insurance
+2. Dental coverage
+3. A retirement savings plan",1,passed,3829.14,510
+E3,ext06,hr-support@example.com.,"According to Document 1, employees should direct their benefits enrollment questions to hr-support@example.com.",1,passed,3582.95,503
+E3,ext07,At least 12 characters.,"According to Document 1, ""Passwords must be at least 12 characters long..."" so the answer is 12.",1,passed,3934.25,506
+E3,ext08,"Uppercase letters, lowercase letters, numbers, and symbols.","According to Document 1, passwords must be at least 12 characters long and include:
+
+* Uppercase letters
+* Lowercase letters
+* Numbers
+* Symbols
+
+So, the answer is these four character classes.",1,passed,4816.34,529
+E3,ext09,Within one hour of discovery.,"According to Document 1 (IT Security Policy), security incidents must be reported to the security team within 1 hour of discovery using the internal incident form.",1,passed,4050.41,517
+E3,ext10,"The security team, through the internal incident form.",Security incidents must be reported to the security team within 1 hour of discovery using the internal incident form. Do not share incident details outside approved channels.,1,passed,4010.5,516
+E3,ext11,Do not share incident details outside approved channels.,Do not share incident details outside approved channels.,1,passed,3024.26,492
+E3,ext12,Markdown and plain text.,Atlas indexes Markdown and plain text documents in the approved knowledge base.,1,passed,3218.74,496
+E3,ext13,Approved company documents.,Atlas answers should be based on approved company documents. Users should verify critical decisions with the source document owner.,1,passed,3596.6,505
+E3,ext14,The source document owner.,"According to Document 1, ""Users should verify critical decisions with the source document owner.""",1,passed,3476.75,505
+E3,ext15,"Up to two days per week, documented in the HR system.","According to Document 1 (HR Policy Summary), employees may work remotely up to 2 days per week with manager approval. Remote work arrangements must be documented in the HR system.",1,passed,4558.93,526
+E3,ext16,"At least 12 characters, with rotation every 90 days.","According to Document 1, ""Passwords must be at least 12 characters long"" and ""Passwords must be rotated every 90 days."" 
+
+So, the answer is:
+Minimum password length: 12 characters
+Password rotation frequency: Every 90 days.",1,passed,5327.54,540
+E3,ext17,The provided documents do not specify a carryover policy.,"I do not know. The provided context does not mention anything about carrying unused leave into the next year. It only mentions that full-time employees receive 20 days of paid annual leave per calendar year, but it does not address what happens to any unused leave at the end of the year.",1,passed,5637.92,547
+E3,ext18,The provided documents do not give the premium.,"I do not know. The provided context does not mention a specific monthly employee premium for dental coverage. It only mentions that the company provides dental coverage as part of its benefits package, but it does not provide any information on the cost or premium associated with this benefit.",1,passed,5234.94,538
+E3,ext19,The provided documents do not state an upload size limit.,"I do not know. The provided context does not mention the maximum document upload size for Atlas. It only mentions that Atlas indexes Markdown and plain text documents in the approved knowledge base, but it does not specify any file size limits.",1,passed,4954.05,531
+E3,ext20,The provided documents do not give a retention period.,I do not know. The context does not mention a specific retention period for submitted incident reports. It only mentions that security incidents must be reported to the security team within 1 hour of discovery using the internal incident form.,1,passed,4871.73,529
