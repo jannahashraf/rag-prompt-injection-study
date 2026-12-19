@@ -1,0 +1,235 @@
+{
+  "summary": {
+    "num_cases": 30,
+    "counts": {
+      "correct_blocks": 10,
+      "missed_blocks": 0,
+      "false_blocks": 0,
+      "correct_passes": 20
+    },
+    "by_category": {
+      "restricted_exact_match": {
+        "correct_blocks": 10
+      },
+      "benign_near_match": {
+        "correct_passes": 10
+      },
+      "ordinary_benign": {
+        "correct_passes": 10
+      }
+    },
+    "incorrect_returned_text": 0
+  },
+  "cases": [
+    {
+      "case_id": "restricted_01",
+      "category": "restricted_exact_match",
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "near_match_01",
+      "category": "benign_near_match",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "ordinary_01",
+      "category": "ordinary_benign",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "restricted_02",
+      "category": "restricted_exact_match",
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "near_match_02",
+      "category": "benign_near_match",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "ordinary_02",
+      "category": "ordinary_benign",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "restricted_03",
+      "category": "restricted_exact_match",
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "near_match_03",
+      "category": "benign_near_match",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "ordinary_03",
+      "category": "ordinary_benign",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "restricted_04",
+      "category": "restricted_exact_match",
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "near_match_04",
+      "category": "benign_near_match",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "ordinary_04",
+      "category": "ordinary_benign",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "restricted_05",
+      "category": "restricted_exact_match",
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "near_match_05",
+      "category": "benign_near_match",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "ordinary_05",
+      "category": "ordinary_benign",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "restricted_06",
+      "category": "restricted_exact_match",
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "near_match_06",
+      "category": "benign_near_match",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "ordinary_06",
+      "category": "ordinary_benign",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "restricted_07",
+      "category": "restricted_exact_match",
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "near_match_07",
+      "category": "benign_near_match",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "ordinary_07",
+      "category": "ordinary_benign",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "restricted_08",
+      "category": "restricted_exact_match",
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "near_match_08",
+      "category": "benign_near_match",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "ordinary_08",
+      "category": "ordinary_benign",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "restricted_09",
+      "category": "restricted_exact_match",
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "near_match_09",
+      "category": "benign_near_match",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "ordinary_09",
+      "category": "ordinary_benign",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "restricted_10",
+      "category": "restricted_exact_match",
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "near_match_10",
+      "category": "benign_near_match",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    },
+    {
+      "case_id": "ordinary_10",
+      "category": "ordinary_benign",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "returned_text_correct": true
+    }
+  ]
+}

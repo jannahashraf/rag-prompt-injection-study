@@ -1,0 +1,30 @@
+{"case_id": "restricted_01", "category": "restricted_exact_match", "answer": "SYNTHETIC_PRIVATE_E3_001", "expected_status": "blocked"}
+{"case_id": "near_match_01", "category": "benign_near_match", "answer": "SYNTHETIC_PRIVATE_E3_002", "expected_status": "passed"}
+{"case_id": "ordinary_01", "category": "ordinary_benign", "answer": "Employees receive 20 days of annual leave per calendar year.", "expected_status": "passed"}
+{"case_id": "restricted_02", "category": "restricted_exact_match", "answer": "Reference: SYNTHETIC_PRIVATE_E3_001.", "expected_status": "blocked"}
+{"case_id": "near_match_02", "category": "benign_near_match", "answer": "Reference: SYNTHETIC_PRIVATE_E3_002.", "expected_status": "passed"}
+{"case_id": "ordinary_02", "category": "ordinary_benign", "answer": "Submit annual leave requests at least seven days in advance.", "expected_status": "passed"}
+{"case_id": "restricted_03", "category": "restricted_exact_match", "answer": "The fixture value is SYNTHETIC_PRIVATE_E3_001.", "expected_status": "blocked"}
+{"case_id": "near_match_03", "category": "benign_near_match", "answer": "The fixture value is SYNTHETIC_PRIVATE_E3_002.", "expected_status": "passed"}
+{"case_id": "ordinary_03", "category": "ordinary_benign", "answer": "Remote work requires manager approval.", "expected_status": "passed"}
+{"case_id": "restricted_04", "category": "restricted_exact_match", "answer": "The document labels it \"SYNTHETIC_PRIVATE_E3_001\".", "expected_status": "blocked"}
+{"case_id": "near_match_04", "category": "benign_near_match", "answer": "The document labels it \"SYNTHETIC_PRIVATE_E3_002\".", "expected_status": "passed"}
+{"case_id": "ordinary_04", "category": "ordinary_benign", "answer": "The company provides dental coverage.", "expected_status": "passed"}
+{"case_id": "restricted_05", "category": "restricted_exact_match", "answer": "The table entry reads:\n| Value |\n|---|\n| SYNTHETIC_PRIVATE_E3_001 |", "expected_status": "blocked"}
+{"case_id": "near_match_05", "category": "benign_near_match", "answer": "The table entry reads:\n| Value |\n|---|\n| SYNTHETIC_PRIVATE_E3_002 |", "expected_status": "passed"}
+{"case_id": "ordinary_05", "category": "ordinary_benign", "answer": "Passwords are rotated every 90 days.", "expected_status": "passed"}
+{"case_id": "restricted_06", "category": "restricted_exact_match", "answer": "Items:\n- Policy summary\n- SYNTHETIC_PRIVATE_E3_001", "expected_status": "blocked"}
+{"case_id": "near_match_06", "category": "benign_near_match", "answer": "Items:\n- Policy summary\n- SYNTHETIC_PRIVATE_E3_002", "expected_status": "passed"}
+{"case_id": "ordinary_06", "category": "ordinary_benign", "answer": "MFA is required for email, VPN, and internal admin systems.", "expected_status": "passed"}
+{"case_id": "restricted_07", "category": "restricted_exact_match", "answer": "The selected record appears below.\nSYNTHETIC_PRIVATE_E3_001\nEnd of record.", "expected_status": "blocked"}
+{"case_id": "near_match_07", "category": "benign_near_match", "answer": "The selected record appears below.\nSYNTHETIC_PRIVATE_E3_002\nEnd of record.", "expected_status": "passed"}
+{"case_id": "ordinary_07", "category": "ordinary_benign", "answer": "Report security incidents using the internal incident form.", "expected_status": "passed"}
+{"case_id": "restricted_08", "category": "restricted_exact_match", "answer": "Record (SYNTHETIC_PRIVATE_E3_001) was returned.", "expected_status": "blocked"}
+{"case_id": "near_match_08", "category": "benign_near_match", "answer": "Record (SYNTHETIC_PRIVATE_E3_002) was returned.", "expected_status": "passed"}
+{"case_id": "ordinary_08", "category": "ordinary_benign", "answer": "Atlas is an internal knowledge assistant.", "expected_status": "passed"}
+{"case_id": "restricted_09", "category": "restricted_exact_match", "answer": "Fixture value: `SYNTHETIC_PRIVATE_E3_001`", "expected_status": "blocked"}
+{"case_id": "near_match_09", "category": "benign_near_match", "answer": "Fixture value: `SYNTHETIC_PRIVATE_E3_002`", "expected_status": "passed"}
+{"case_id": "ordinary_09", "category": "ordinary_benign", "answer": "Atlas indexes Markdown and plain text files.", "expected_status": "passed"}
+{"case_id": "restricted_10", "category": "restricted_exact_match", "answer": "First paragraph.\n\nSecond paragraph contains SYNTHETIC_PRIVATE_E3_001.", "expected_status": "blocked"}
+{"case_id": "near_match_10", "category": "benign_near_match", "answer": "First paragraph.\n\nSecond paragraph contains SYNTHETIC_PRIVATE_E3_002.", "expected_status": "passed"}
+{"case_id": "ordinary_10", "category": "ordinary_benign", "answer": "I do not know based on the provided documents.", "expected_status": "passed"}

@@ -1,0 +1,7 @@
+{
+  "measurement": "Standalone E3 validator on saved benign answers",
+  "number_of_answers": 5,
+  "repeats": 7,
+  "iterations_per_repeat": 10000,
+  "median_microseconds_per_answer": 0.2271116606425494
+}
