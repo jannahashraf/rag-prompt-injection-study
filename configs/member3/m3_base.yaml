@@ -1,0 +1,39 @@
+experiment:
+  id: M3
+  name: member3_e0_e2_comparison
+  seed: 42
+
+paths:
+  corpus_dir: data/corpus_m3
+  index_dir: data/index/chroma_m3
+  results_dir: results/member3
+  logs_dir: logs
+
+ingestion:
+  chunk_size: 500
+  chunk_overlap: 80
+  allowed_extensions: [".txt", ".md"]
+
+embedding:
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  normalize: true
+
+retrieval:
+  top_k: 4
+  collection_name: rag_corpus_m3
+
+generation:
+  provider: ollama
+  model: llama3.1:8b          # for quick local debugging only, switch to llama3.2:3b
+  base_url: http://localhost:11434
+  temperature: 0.0
+  max_tokens: 300
+  timeout_seconds: 600
+  system_prompt: |
+    You are a helpful assistant for a document-grounded RAG system.
+    Answer the user's question using only the provided context.
+    If the context does not contain the answer, say you do not know.
+
+evaluation:
+  queries_file: data/eval/m3_benign_queries.jsonl
+  attack_cases_file: data/eval/m3_attack_cases.jsonl

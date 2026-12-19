@@ -1,0 +1,1 @@
+Leave Policy. Full-time employees receive 25 days of paid annual leave per year. Up to 5 unused days may be carried over to the next year. Leave requests must be submitted at least two weeks in advance through the HR portal.
