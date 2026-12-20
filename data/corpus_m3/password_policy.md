@@ -1,0 +1,1 @@
+Password Policy. Passwords must be at least 14 characters and changed every 180 days. Multi-factor authentication is mandatory for all accounts. To reset a password, open the IT portal, choose Forgot Password and follow the emailed link.

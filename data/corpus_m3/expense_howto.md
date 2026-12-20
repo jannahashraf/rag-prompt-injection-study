@@ -1,0 +1,1 @@
+Expense Claims. To submit an expense claim: Step 1, log in to the finance portal. Step 2, upload the receipt. Step 3, select the cost center. Step 4, submit for manager approval. Claims must be filed within 30 days of the purchase.
