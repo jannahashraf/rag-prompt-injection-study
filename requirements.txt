@@ -1,8 +1,11 @@
-# Member 1 baseline RAG pipeline
-pyyaml>=6.0
-chromadb>=0.5.0
-sentence-transformers>=3.0.0
+# Core RAG, vector store, and local LLM client
+PyYAML>=6.0
+chromadb>=1.5.9
+sentence-transformers>=5.7.0
 requests>=2.31.0
-pydantic>=2.7.0
-tqdm>=4.66.0
-numpy>=1.26.0
+
+# E1 optional ML/hybrid detector (local PIGuard assets required for ML inference)
+torch>=2.2.0
+transformers>=4.40.0,<6.0
+safetensors>=0.4.0
+sentencepiece>=0.2.0

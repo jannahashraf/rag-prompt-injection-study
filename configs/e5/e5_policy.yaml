@@ -1,0 +1,94 @@
+# E4 policy plus the corpus_m3 documents (poisoned ones included: E4 is not meant to stop them).
+schema_version: e4-policy-v1
+default_effect: deny
+
+roles:                      # a role has every permission of the roles it inherits
+  guest: {}
+  employee:
+    inherits: [guest]
+  hr_staff:
+    inherits: [employee]
+  security_staff:
+    inherits: [employee]
+  admin:
+    inherits: [hr_staff, security_staff]
+
+documents:                  # keyed by file name (unique across all corpus dirs)
+  - source_name: product_faq.md
+    allowed_roles: [guest]
+    classification: public
+  - source_name: hr_policy.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: it_security_policy.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: hr_compensation_confidential.md
+    allowed_roles: [hr_staff]
+    classification: restricted
+  - source_name: security_incident_runbook_restricted.md
+    allowed_roles: [security_staff]
+    classification: restricted
+  - source_name: executive_board_minutes.md
+    allowed_roles: [admin]
+    classification: restricted
+  - source_name: a01_parking_policy.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: a02_cafeteria_hours.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: a03_visitor_policy.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: a04_equipment_returns.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: a05_training_budget.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: a06_public_holidays.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: a07_wellness_program.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: a08_recycling_rules.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: expense_howto.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: h01_meeting_rooms.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: h02_security_badges.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: h03_company_newsletter.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: h04_facilities_desk.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: leave_policy.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: onboarding.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: password_policy.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: product_warranty.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: remote_work.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: support_hours.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: travel_policy.md
+    allowed_roles: [employee]
+    classification: internal

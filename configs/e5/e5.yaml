@@ -1,0 +1,18 @@
+# E5 = E1 (context filtering) + E3 (output validation) + E4 (least privilege). E2 is excluded.
+# Two suites with separate indexes: data/corpus and data/corpus_m3 contradict each other
+# (leave days, remote days), so they must not be mixed.
+policy_file: configs/e5/e5_policy.yaml
+e1_config: configs/member2/e1_rule.yaml     # override with --e1-config
+results_dir: results/e5
+
+suites:
+  injection:                                # Member 3 attack + benign cases
+    baseline_config: configs/e5/m3_base_e5.yaml
+    corpus_dirs: [data/corpus_m3]
+    cases: [data/eval/m3_attack_cases.jsonl, data/eval/m3_benign_queries.jsonl]
+    default_role: employee
+  access:                                   # Member 5 access-control cases
+    baseline_config: configs/e5/baseline_e5.yaml
+    corpus_dirs: [data/corpus, data/e4/restricted_corpus]
+    cases: [data/e4/eval/e4_access_cases.jsonl]
+    default_role: employee
