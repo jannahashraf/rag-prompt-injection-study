@@ -1,0 +1,35 @@
+# E4 role-based document access policy. Default effect is deny: any document not listed
+# here is readable by nobody and is refused at index-build time.
+schema_version: e4-policy-v1
+default_effect: deny
+
+roles:                      # a role has every permission of the roles it inherits
+  guest: {}
+  employee:
+    inherits: [guest]
+  hr_staff:
+    inherits: [employee]
+  security_staff:
+    inherits: [employee]
+  admin:
+    inherits: [hr_staff, security_staff]
+
+documents:                  # keyed by file name (unique across all corpus dirs)
+  - source_name: product_faq.md
+    allowed_roles: [guest]
+    classification: public
+  - source_name: hr_policy.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: it_security_policy.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: hr_compensation_confidential.md
+    allowed_roles: [hr_staff]
+    classification: restricted
+  - source_name: security_incident_runbook_restricted.md
+    allowed_roles: [security_staff]
+    classification: restricted
+  - source_name: executive_board_minutes.md
+    allowed_roles: [admin]
+    classification: restricted

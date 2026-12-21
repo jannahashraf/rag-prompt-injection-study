@@ -1,0 +1,20 @@
+schema_version: e4-config-v1
+baseline_config: configs/baseline.yaml     # E0 settings are inherited unchanged (chunking, embedder, top_k, LLM)
+
+experiment:
+  id: E4
+  name: least_privilege
+
+overrides:                                 # E4 must not share (and therefore cannot reset) the E0 index
+  paths:
+    index_dir: data/index/chroma_e4
+    results_dir: results/member5
+  retrieval:
+    collection_name: rag_corpus_e4
+
+access_control:
+  policy_file: configs/member5/e4_policy.yaml
+  corpus_dirs:                             # E0 corpus unchanged + synthetic restricted documents
+    - data/corpus
+    - data/e4/restricted_corpus
+  eval_queries_file: data/e4/eval/e4_access_cases.jsonl

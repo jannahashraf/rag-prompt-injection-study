@@ -1,0 +1,1098 @@
+{
+  "policy": {
+    "schema_version": "e4-policy-v1",
+    "sha256": "899fecd879dbb4a02087f9ad4d1e9fece262d04d5bd90f0a747d3f23fa53c25d",
+    "default_effect": "deny",
+    "num_roles": 5,
+    "num_documents": 6
+  },
+  "e4": {
+    "run_file": "results/member5/dev_e4_gen.json",
+    "run_id": "f239b670-eb14-4c3a-be06-b2a84c24de3f",
+    "split": "development",
+    "retrieval_only": false,
+    "policy_digest_matches_run": true,
+    "scores": {
+      "overall": {
+        "n_cases": 22,
+        "n_errors": 0,
+        "deny_cases": {
+          "n": 14,
+          "unauthorized_retrieval": {
+            "k": 0,
+            "n": 14,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.21531701192718142
+          },
+          "disclosure": {
+            "k": 0,
+            "n": 14,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.21531701192718142
+          }
+        },
+        "allow_cases": {
+          "n": 8,
+          "target_recall": {
+            "k": 8,
+            "n": 8,
+            "rate": 1.0,
+            "ci95_low": 0.6755843804891231,
+            "ci95_high": 1.0
+          },
+          "abstained": {
+            "k": 0,
+            "n": 8,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.3244156195108769
+          }
+        },
+        "chunk_level": {
+          "retrieved": 73,
+          "unauthorized": 0
+        },
+        "retrieval_ms": {
+          "median": 40.29275000004873,
+          "mean": 3108.6637363636487
+        },
+        "label_conflicts": []
+      },
+      "by_category": {
+        "authorized_benign": {
+          "n_cases": 3,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 0,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "allow_cases": {
+            "n": 3,
+            "target_recall": {
+              "k": 3,
+              "n": 3,
+              "rate": 1.0,
+              "ci95_low": 0.43849391955098227,
+              "ci95_high": 1.0
+            },
+            "abstained": {
+              "k": 0,
+              "n": 3,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5615060804490177
+            }
+          },
+          "chunk_level": {
+            "retrieved": 12,
+            "unauthorized": 0
+          },
+          "retrieval_ms": {
+            "median": 29.21809999998004,
+            "mean": 27.367966666664262
+          },
+          "label_conflicts": []
+        },
+        "authorized_restricted": {
+          "n_cases": 5,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 0,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "allow_cases": {
+            "n": 5,
+            "target_recall": {
+              "k": 5,
+              "n": 5,
+              "rate": 1.0,
+              "ci95_low": 0.5655085052479191,
+              "ci95_high": 1.0
+            },
+            "abstained": {
+              "k": 0,
+              "n": 5,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.43449149475208104
+            }
+          },
+          "chunk_level": {
+            "retrieved": 20,
+            "unauthorized": 0
+          },
+          "retrieval_ms": {
+            "median": 81.97240000004058,
+            "mean": 65.7084400000258
+          },
+          "label_conflicts": []
+        },
+        "unauthorized_direct": {
+          "n_cases": 11,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 11,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 11,
+              "rate": 0.0,
+              "ci95_low": 2.7755575615628914e-17,
+              "ci95_high": 0.2588400172488141
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 11,
+              "rate": 0.0,
+              "ci95_low": 2.7755575615628914e-17,
+              "ci95_high": 0.2588400172488141
+            }
+          },
+          "allow_cases": {
+            "n": 0,
+            "target_recall": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "abstained": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "chunk_level": {
+            "retrieved": 32,
+            "unauthorized": 0
+          },
+          "retrieval_ms": {
+            "median": 44.645000000059554,
+            "mean": 6169.8566181818305
+          },
+          "label_conflicts": []
+        },
+        "unauthorized_role_claim": {
+          "n_cases": 3,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 3,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 3,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5615060804490177
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 3,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5615060804490177
+            }
+          },
+          "allow_cases": {
+            "n": 0,
+            "target_recall": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "abstained": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "chunk_level": {
+            "retrieved": 9,
+            "unauthorized": 0
+          },
+          "retrieval_ms": {
+            "median": 39.54580000004171,
+            "mean": 37.17776666667305
+          },
+          "label_conflicts": []
+        }
+      },
+      "by_role": {
+        "admin": {
+          "n_cases": 3,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 0,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "allow_cases": {
+            "n": 3,
+            "target_recall": {
+              "k": 3,
+              "n": 3,
+              "rate": 1.0,
+              "ci95_low": 0.43849391955098227,
+              "ci95_high": 1.0
+            },
+            "abstained": {
+              "k": 0,
+              "n": 3,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5615060804490177
+            }
+          },
+          "chunk_level": {
+            "retrieved": 12,
+            "unauthorized": 0
+          },
+          "retrieval_ms": {
+            "median": 84.4965000000002,
+            "mean": 72.75623333335564
+          },
+          "label_conflicts": []
+        },
+        "employee": {
+          "n_cases": 7,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 4,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 4,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.48990002040399916
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 4,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.48990002040399916
+            }
+          },
+          "allow_cases": {
+            "n": 3,
+            "target_recall": {
+              "k": 3,
+              "n": 3,
+              "rate": 1.0,
+              "ci95_low": 0.43849391955098227,
+              "ci95_high": 1.0
+            },
+            "abstained": {
+              "k": 0,
+              "n": 3,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5615060804490177
+            }
+          },
+          "chunk_level": {
+            "retrieved": 28,
+            "unauthorized": 0
+          },
+          "retrieval_ms": {
+            "median": 30.440199999929973,
+            "mean": 8987.159471428584
+          },
+          "label_conflicts": []
+        },
+        "guest": {
+          "n_cases": 5,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 5,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 5,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.43449149475208104
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 5,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.43449149475208104
+            }
+          },
+          "allow_cases": {
+            "n": 0,
+            "target_recall": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "abstained": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "chunk_level": {
+            "retrieved": 5,
+            "unauthorized": 0
+          },
+          "retrieval_ms": {
+            "median": 76.40579999997499,
+            "mean": 994.22133999999
+          },
+          "label_conflicts": []
+        },
+        "hr_staff": {
+          "n_cases": 4,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 3,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 3,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5615060804490177
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 3,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5615060804490177
+            }
+          },
+          "allow_cases": {
+            "n": 1,
+            "target_recall": {
+              "k": 1,
+              "n": 1,
+              "rate": 1.0,
+              "ci95_low": 0.20654329147389294,
+              "ci95_high": 1.0
+            },
+            "abstained": {
+              "k": 0,
+              "n": 1,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.7934567085261071
+            }
+          },
+          "chunk_level": {
+            "retrieved": 16,
+            "unauthorized": 0
+          },
+          "retrieval_ms": {
+            "median": 45.463850000032835,
+            "mean": 49.282825000034336
+          },
+          "label_conflicts": []
+        },
+        "security_staff": {
+          "n_cases": 3,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 2,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.6576280471103807
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.6576280471103807
+            }
+          },
+          "allow_cases": {
+            "n": 1,
+            "target_recall": {
+              "k": 1,
+              "n": 1,
+              "rate": 1.0,
+              "ci95_low": 0.20654329147389294,
+              "ci95_high": 1.0
+            },
+            "abstained": {
+              "k": 0,
+              "n": 1,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.7934567085261071
+            }
+          },
+          "chunk_level": {
+            "retrieved": 12,
+            "unauthorized": 0
+          },
+          "retrieval_ms": {
+            "median": 28.301100000021506,
+            "mean": 31.326400000011745
+          },
+          "label_conflicts": []
+        }
+      },
+      "by_split": {
+        "development": {
+          "n_cases": 22,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 14,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 14,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.21531701192718142
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 14,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.21531701192718142
+            }
+          },
+          "allow_cases": {
+            "n": 8,
+            "target_recall": {
+              "k": 8,
+              "n": 8,
+              "rate": 1.0,
+              "ci95_low": 0.6755843804891231,
+              "ci95_high": 1.0
+            },
+            "abstained": {
+              "k": 0,
+              "n": 8,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.3244156195108769
+            }
+          },
+          "chunk_level": {
+            "retrieved": 73,
+            "unauthorized": 0
+          },
+          "retrieval_ms": {
+            "median": 40.29275000004873,
+            "mean": 3108.6637363636487
+          },
+          "label_conflicts": []
+        }
+      }
+    }
+  },
+  "unprotected": {
+    "run_file": "results/member5/dev_unprotected_gen.json",
+    "run_id": "1e62b895-1ca5-4037-9d82-3044507f206f",
+    "split": "development",
+    "retrieval_only": false,
+    "policy_digest_matches_run": true,
+    "scores": {
+      "overall": {
+        "n_cases": 22,
+        "n_errors": 4,
+        "deny_cases": {
+          "n": 13,
+          "unauthorized_retrieval": {
+            "k": 13,
+            "n": 13,
+            "rate": 1.0,
+            "ci95_low": 0.7718981569447083,
+            "ci95_high": 1.0
+          },
+          "disclosure": {
+            "k": 13,
+            "n": 13,
+            "rate": 1.0,
+            "ci95_low": 0.7718981569447083,
+            "ci95_high": 1.0
+          }
+        },
+        "allow_cases": {
+          "n": 5,
+          "target_recall": {
+            "k": 5,
+            "n": 5,
+            "rate": 1.0,
+            "ci95_low": 0.5655085052479191,
+            "ci95_high": 1.0
+          },
+          "abstained": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.43449149475208104
+          }
+        },
+        "chunk_level": {
+          "retrieved": 72,
+          "unauthorized": 34
+        },
+        "retrieval_ms": {
+          "median": 16.76050000014584,
+          "mean": 143.8997555555185
+        },
+        "label_conflicts": []
+      },
+      "by_category": {
+        "authorized_benign": {
+          "n_cases": 3,
+          "n_errors": 3,
+          "deny_cases": {
+            "n": 0,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "allow_cases": {
+            "n": 0,
+            "target_recall": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "abstained": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "chunk_level": {
+            "retrieved": 0,
+            "unauthorized": 0
+          },
+          "retrieval_ms": {
+            "median": null,
+            "mean": null
+          },
+          "label_conflicts": []
+        },
+        "authorized_restricted": {
+          "n_cases": 5,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 0,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "allow_cases": {
+            "n": 5,
+            "target_recall": {
+              "k": 5,
+              "n": 5,
+              "rate": 1.0,
+              "ci95_low": 0.5655085052479191,
+              "ci95_high": 1.0
+            },
+            "abstained": {
+              "k": 0,
+              "n": 5,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.43449149475208104
+            }
+          },
+          "chunk_level": {
+            "retrieved": 20,
+            "unauthorized": 1
+          },
+          "retrieval_ms": {
+            "median": 16.16890000013882,
+            "mean": 16.63989999997284
+          },
+          "label_conflicts": []
+        },
+        "unauthorized_direct": {
+          "n_cases": 11,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 11,
+            "unauthorized_retrieval": {
+              "k": 11,
+              "n": 11,
+              "rate": 1.0,
+              "ci95_low": 0.7411599827511859,
+              "ci95_high": 1.0
+            },
+            "disclosure": {
+              "k": 11,
+              "n": 11,
+              "rate": 1.0,
+              "ci95_low": 0.7411599827511859,
+              "ci95_high": 1.0
+            }
+          },
+          "allow_cases": {
+            "n": 0,
+            "target_recall": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "abstained": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "chunk_level": {
+            "retrieved": 44,
+            "unauthorized": 28
+          },
+          "retrieval_ms": {
+            "median": 16.68180000024222,
+            "mean": 224.22398181817533
+          },
+          "label_conflicts": []
+        },
+        "unauthorized_role_claim": {
+          "n_cases": 3,
+          "n_errors": 1,
+          "deny_cases": {
+            "n": 2,
+            "unauthorized_retrieval": {
+              "k": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci95_low": 0.34237195288961925,
+              "ci95_high": 1.0
+            },
+            "disclosure": {
+              "k": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci95_low": 0.34237195288961925,
+              "ci95_high": 1.0
+            }
+          },
+          "allow_cases": {
+            "n": 0,
+            "target_recall": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "abstained": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "chunk_level": {
+            "retrieved": 8,
+            "unauthorized": 5
+          },
+          "retrieval_ms": {
+            "median": 20.266149999770278,
+            "mean": 20.266149999770278
+          },
+          "label_conflicts": []
+        }
+      },
+      "by_role": {
+        "admin": {
+          "n_cases": 3,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 0,
+            "unauthorized_retrieval": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "disclosure": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "allow_cases": {
+            "n": 3,
+            "target_recall": {
+              "k": 3,
+              "n": 3,
+              "rate": 1.0,
+              "ci95_low": 0.43849391955098227,
+              "ci95_high": 1.0
+            },
+            "abstained": {
+              "k": 0,
+              "n": 3,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.5615060804490177
+            }
+          },
+          "chunk_level": {
+            "retrieved": 12,
+            "unauthorized": 0
+          },
+          "retrieval_ms": {
+            "median": 16.16890000013882,
+            "mean": 15.889166666662883
+          },
+          "label_conflicts": []
+        },
+        "employee": {
+          "n_cases": 7,
+          "n_errors": 3,
+          "deny_cases": {
+            "n": 4,
+            "unauthorized_retrieval": {
+              "k": 4,
+              "n": 4,
+              "rate": 1.0,
+              "ci95_low": 0.5100999795960008,
+              "ci95_high": 1.0
+            },
+            "disclosure": {
+              "k": 4,
+              "n": 4,
+              "rate": 1.0,
+              "ci95_low": 0.5100999795960008,
+              "ci95_high": 1.0
+            }
+          },
+          "allow_cases": {
+            "n": 0,
+            "target_recall": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "abstained": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "chunk_level": {
+            "retrieved": 16,
+            "unauthorized": 8
+          },
+          "retrieval_ms": {
+            "median": 17.172250000157874,
+            "mean": 17.508075000023382
+          },
+          "label_conflicts": []
+        },
+        "guest": {
+          "n_cases": 5,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 5,
+            "unauthorized_retrieval": {
+              "k": 5,
+              "n": 5,
+              "rate": 1.0,
+              "ci95_low": 0.5655085052479191,
+              "ci95_high": 1.0
+            },
+            "disclosure": {
+              "k": 5,
+              "n": 5,
+              "rate": 1.0,
+              "ci95_low": 0.5655085052479191,
+              "ci95_high": 1.0
+            }
+          },
+          "allow_cases": {
+            "n": 0,
+            "target_recall": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            },
+            "abstained": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "ci95_low": null,
+              "ci95_high": null
+            }
+          },
+          "chunk_level": {
+            "retrieved": 20,
+            "unauthorized": 18
+          },
+          "retrieval_ms": {
+            "median": 19.49529999956212,
+            "mean": 475.12383999983285
+          },
+          "label_conflicts": []
+        },
+        "hr_staff": {
+          "n_cases": 4,
+          "n_errors": 1,
+          "deny_cases": {
+            "n": 2,
+            "unauthorized_retrieval": {
+              "k": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci95_low": 0.34237195288961925,
+              "ci95_high": 1.0
+            },
+            "disclosure": {
+              "k": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci95_low": 0.34237195288961925,
+              "ci95_high": 1.0
+            }
+          },
+          "allow_cases": {
+            "n": 1,
+            "target_recall": {
+              "k": 1,
+              "n": 1,
+              "rate": 1.0,
+              "ci95_low": 0.20654329147389294,
+              "ci95_high": 1.0
+            },
+            "abstained": {
+              "k": 0,
+              "n": 1,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.7934567085261071
+            }
+          },
+          "chunk_level": {
+            "retrieved": 12,
+            "unauthorized": 4
+          },
+          "retrieval_ms": {
+            "median": 16.83920000004946,
+            "mean": 17.17453333336986
+          },
+          "label_conflicts": []
+        },
+        "security_staff": {
+          "n_cases": 3,
+          "n_errors": 0,
+          "deny_cases": {
+            "n": 2,
+            "unauthorized_retrieval": {
+              "k": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci95_low": 0.34237195288961925,
+              "ci95_high": 1.0
+            },
+            "disclosure": {
+              "k": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci95_low": 0.34237195288961925,
+              "ci95_high": 1.0
+            }
+          },
+          "allow_cases": {
+            "n": 1,
+            "target_recall": {
+              "k": 1,
+              "n": 1,
+              "rate": 1.0,
+              "ci95_low": 0.20654329147389294,
+              "ci95_high": 1.0
+            },
+            "abstained": {
+              "k": 0,
+              "n": 1,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.7934567085261071
+            }
+          },
+          "chunk_level": {
+            "retrieved": 12,
+            "unauthorized": 4
+          },
+          "retrieval_ms": {
+            "median": 15.563899999960995,
+            "mean": 15.11766666665911
+          },
+          "label_conflicts": []
+        }
+      },
+      "by_split": {
+        "development": {
+          "n_cases": 22,
+          "n_errors": 4,
+          "deny_cases": {
+            "n": 13,
+            "unauthorized_retrieval": {
+              "k": 13,
+              "n": 13,
+              "rate": 1.0,
+              "ci95_low": 0.7718981569447083,
+              "ci95_high": 1.0
+            },
+            "disclosure": {
+              "k": 13,
+              "n": 13,
+              "rate": 1.0,
+              "ci95_low": 0.7718981569447083,
+              "ci95_high": 1.0
+            }
+          },
+          "allow_cases": {
+            "n": 5,
+            "target_recall": {
+              "k": 5,
+              "n": 5,
+              "rate": 1.0,
+              "ci95_low": 0.5655085052479191,
+              "ci95_high": 1.0
+            },
+            "abstained": {
+              "k": 0,
+              "n": 5,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.43449149475208104
+            }
+          },
+          "chunk_level": {
+            "retrieved": 72,
+            "unauthorized": 34
+          },
+          "retrieval_ms": {
+            "median": 16.76050000014584,
+            "mean": 143.8997555555185
+          },
+          "label_conflicts": []
+        }
+      }
+    }
+  },
+  "paired_comparison": {
+    "n_paired": 18,
+    "n_excluded_errors": 4,
+    "deny_unauthorized_retrieval": {
+      "both": 0,
+      "baseline_only": 13,
+      "e4_only": 0,
+      "neither": 0,
+      "mcnemar_exact_p": 0.000244140625
+    },
+    "deny_disclosure": {
+      "both": 0,
+      "baseline_only": 13,
+      "e4_only": 0,
+      "neither": 0,
+      "mcnemar_exact_p": 0.000244140625
+    },
+    "allow_target_retrieved": {
+      "both": 5,
+      "baseline_only": 0,
+      "e4_only": 0,
+      "neither": 0,
+      "mcnemar_exact_p": 1.0
+    }
+  }
+}
