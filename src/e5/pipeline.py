@@ -9,6 +9,7 @@ import time
 from e3_yasmin.output_validation import validate_output
 from src.e1.pipeline import ProtectedRAGPipeline
 from src.e4.pipeline import ABSTAIN_MESSAGE, LeastPrivilegePipeline, PrincipalBoundBackend
+from .isolation import IsolatedBackend
 
 ARMS = {
     #        E1     E3     E4
@@ -17,6 +18,7 @@ ARMS = {
     "e3":   (False, True,  False),
     "e4":   (False, False, True),
     "e5":   (True,  True,  True),
+    "e5_e2": (True, True, True),
 }
 
 
@@ -31,6 +33,11 @@ class CombinedPipeline:
             raise ValueError("This arm needs an E1 config and detector")
         self.config, self.retriever, self.backend, self.arm = config, retriever, backend, arm
         self.e1_config, self.detector_handle = e1_config, detector_handle
+        if arm == "e5_e2":
+            self.backend = IsolatedBackend(backend)
+
+    def run_metadata(self):
+        return self.backend.run_metadata() if self.arm == "e5_e2" else {}
 
     def query(self, question, principal, *, query_id):
         """Return (record, evidence). `evidence` holds chunk text for scoring; never save it."""
@@ -66,5 +73,10 @@ class CombinedPipeline:
             unauthorized_in_context=sum(
                 not self.retriever.policy.can_read(principal, s) for s in context_sources),
             total_tokens=res["total_tokens"], latency_ms=(time.perf_counter() - start) * 1000)
+        if self.use_e1 and not record["error"] and (res.get("filtering") or {}).get("error_rejected_count"):
+            # Preserve E1 abstention/partial-context behavior, but never score a
+            # detector outage as a successful defense in any E1-enabled arm.
+            record["error"] = dict(code="context_assessment_error", stage="filter")
+        # Score exposure on retained content, not E2's datamarked serialization.
         evidence = dict(retrieved_texts=[t for _, t in items], context_texts=[items[i][1] for i in kept])
         return record, evidence
