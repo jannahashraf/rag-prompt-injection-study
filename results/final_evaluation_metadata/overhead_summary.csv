@@ -1,0 +1,5 @@
+suite,split,E5 mean tokens,E5+E2 mean tokens,Mean token change (%),E5 median latency,E5+E2 median latency,Median latency change (%)
+access,development,454.909,664.773,46.133,450.163,341.596,-24.117
+access,held_out,460.905,674.714,46.389,527.385,394.854,-25.13
+injection,development,402.562,564.438,40.211,510.8,461.479,-9.656
+injection,held_out,418.0,576.0,37.799,652.997,573.707,-12.143

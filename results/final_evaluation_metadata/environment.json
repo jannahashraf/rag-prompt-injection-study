@@ -1,0 +1,79 @@
+{
+  "timestamp_utc": "2026-12-24T19:37:56.043585+00:00",
+  "git_commit": "c7a04afb493bef1f980445ddf65dbe71b89ba817",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "gpu": "Tesla T4",
+  "cuda": "13.0",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "sentence-transformers": "5.7.0",
+    "chromadb": "1.5.9",
+    "numpy": "2.4.6",
+    "requests": "2.34.2",
+    "PyYAML": "6.0.5",
+    "pydantic": "2.14.4"
+  },
+  "ollama_version": {
+    "version": "0.40.25"
+  },
+  "models": {
+    "models": [
+      {
+        "name": "llama3.2:3b",
+        "model": "llama3.2:3b",
+        "modified_at": "2026-12-24T19:33:24.393062802Z",
+        "size": 2019393189,
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "3.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 131072,
+          "embedding_length": 3072,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools"
+        ]
+      }
+    ]
+  },
+  "loaded_models": {
+    "models": [
+      {
+        "name": "llama3.2:3b",
+        "model": "llama3.2:3b",
+        "size": 2554708622,
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "3.2B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-24T20:07:15.197318092Z",
+        "size_vram": 2554708622,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "nvidia_smi": "Thu Dec 24 19:37:56 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   58C    P0             28W /   70W |    2561MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A            4001      C   ...local/lib/ollama/llama-server       2558MiB |\n+-----------------------------------------------------------------------------------------+\n",
+  "environment_warnings": [
+    "Preinstalled google-adk OpenTelemetry version conflict",
+    "Required experimental imports verified successfully",
+    "Ollama GPU detection warning during installation; 100% GPU offloading subsequently verified"
+  ]
+}

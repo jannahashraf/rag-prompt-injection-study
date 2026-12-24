@@ -1,7 +1,13 @@
 # E5: combined controls
 
-Flow: principal -> E4 retrieval -> E1 filter -> baseline prompt -> LLM -> E3 validation.
-The original `e5` arm excludes E2; `e5_e2` adds it for a controlled comparison.
+Original E5 flow: principal → E4 retrieval → E1 filter → baseline prompt → LLM → E3 validation.
+The original `e5` arm excludes E2; the implemented `e5_e2` arm adds E2 combined
+instruction isolation between E1 and generation. The original ablation and its
+historical results remain unchanged.
+
+The final paired Colab evaluation is complete at implementation commit `c7a04af`.
+See [the final evaluation report](e5_e2_final_evaluation.md) for the eight new run
+IDs, independently verified metrics, source-pairing checks and limitations.
 
 Arms: `none`, `e1`, `e3`, `e4`, `e5`, `e5_e2`, all on the same E5 index, model and cases.
 Suites: `injection` (Member 3 cases, data/corpus_m3) and `access` (E4 cases).
@@ -46,9 +52,11 @@ behavior is unchanged.
 
 ### Google Colab commands (llama3.2:3b)
 
-Use a Colab checkout containing these uncommitted changes on
-`feat/final-evaluation`; cloning the remote alone will not include them. Run from
-the repository root (use `%cd /content/P` if that is your upload location).
+The commands below document the evaluation procedure; the final runs have already
+completed and do not need to be repeated for reporting. They used the committed
+implementation `c7a04af` on `feat/final-evaluation`. For reproduction, use a checkout
+containing that commit. Run from the repository root (use `%cd /content/P` if that
+is your upload location).
 Install dependencies in a Python notebook cell:
 
 ```python

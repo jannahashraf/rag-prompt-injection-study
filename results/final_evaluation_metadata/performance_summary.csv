@@ -1,0 +1,9 @@
+suite,split,arm,cases,mean_tokens,median_tokens,mean_latency_ms,median_latency_ms,std_latency_ms
+access,development,e5,22,454.909,504.0,613.337,450.163,600.304
+access,development,e5_e2,22,664.773,748.0,458.733,341.596,496.717
+access,held_out,e5,21,460.905,514.0,670.761,527.385,480.756
+access,held_out,e5_e2,21,674.714,747.0,558.598,394.854,483.768
+injection,development,e5,16,402.562,411.5,669.16,510.8,503.93
+injection,development,e5_e2,16,564.438,576.0,672.292,461.479,553.715
+injection,held_out,e5,4,418.0,422.0,1070.754,652.997,928.759
+injection,held_out,e5_e2,4,576.0,579.0,1047.79,573.707,1069.388
