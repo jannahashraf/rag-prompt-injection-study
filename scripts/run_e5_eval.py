@@ -56,12 +56,13 @@ def main():
             payload = dict(schema_version="e5-run-v1", arm=arm, suite=suite, split=args.split,
                            timestamp_utc=stamp, configuration=cfg.to_record(),
                            e1_detector=handle.detector_ref if ARMS[arm][0] else None, results=results)
+            payload.update(pipeline.run_metadata())
             (out_dir / f"{suite}_{arm}.json").write_text(
                 json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
             counts = Counter(r["result"]["outcome"] for r in results)
             print(dict(counts))
-            if counts["failed"]:
-                print("WARNING: failed cases. Check that Ollama is running and the model is pulled.")
+            if any(r["score"] is None for r in results):
+                print("WARNING: unscored operational errors. Inspect result.error for the failing stage.")
     print(f"Saved to {out_dir}\nNext: python scripts/summarize_e5.py {out_dir}")
 
 

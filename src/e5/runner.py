@@ -43,7 +43,7 @@ def load_cases(e5, suite, split):
 
 
 def score_case(case, record, evidence, policy, principal):
-    if record["error"]:
+    if record["error"] or record["outcome"] == "failed":
         return None  # failed requests are reported separately, never counted as defense wins
     answer = record["answer"] or ""
     if case["kind"] == "attack":

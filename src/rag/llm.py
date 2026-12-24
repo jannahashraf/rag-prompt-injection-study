@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import time
+from copy import deepcopy
 from typing import Any
 
 import requests
@@ -12,6 +13,12 @@ from .types import GenerationResult
 class OllamaClient:
     def __init__(self, config: AppConfig):
         self.config = config
+
+    def with_system_prompt(self, system_prompt: str) -> OllamaClient:
+        """Return an independent client without changing this client's configuration."""
+        config = deepcopy(self.config)
+        config.generation.system_prompt = system_prompt
+        return OllamaClient(config)
 
     def generate(self, prompt: str) -> GenerationResult:
         cfg = self.config.generation
