@@ -1,0 +1,8 @@
+datasets/
+indexes/
+artifacts/
+cache/
+acquisition/raw/
+evaluation/runs/
+*.jsonl
+!tests/fixtures/*.jsonl

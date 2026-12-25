@@ -1,0 +1,11 @@
+{
+  "detector_directory": "/content/models/piguard",
+  "generator_directory": "/content/models/generator",
+  "embedding_directory": "/content/models/all-MiniLM-L6-v2",
+  "device": "cuda:0",
+  "rag_detector_profile": "hybrid_cascade",
+  "chunk_size": 500,
+  "chunk_overlap": 80,
+  "top_k": 4,
+  "max_new_tokens": 300
+}

@@ -3,3 +3,11 @@
 data/index/
 __pycache__/
 *.py[cod]
+
+# Expanded benchmark generated artifacts
+benchmark_v2/cache/
+benchmark_v2/acquisition/raw/
+benchmark_v2/datasets/constructed/
+benchmark_v2/artifacts/logs/
+__pycache__/
+*.pyc

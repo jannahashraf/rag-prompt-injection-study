@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0.0",
+  "status": "ready",
+  "audit_reference": "User-provided prior Codex audit summary, 2026-12-24; public metadata revisions, not verified file checksums",
+  "sources": [
+    {
+      "schema_version": "1.0.0",
+      "id": "microsoft-bipia",
+      "repository": "https://github.com/microsoft/BIPIA",
+      "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+      "revision_kind": "git_commit",
+      "publication": [
+        "microsoft-bipia: upstream project/dataset identified in user-supplied prior audit; formal bibliographic citation pending verification"
+      ],
+      "provenance": "Prior Codex research/compatibility audit, supplied by user on 2026-12-24; revisions resolved from public metadata. Audit not archived in repository; file bytes not acquired or verified.",
+      "declared_license": "MIT repository license; underlying dataset content requires separate licensing",
+      "attribution_requirements": [
+        "Preserve applicable MIT copyright and permission notices; verify dataset-content obligations separately"
+      ],
+      "license_verification": "unverified",
+      "license_evidence": [],
+      "access_restrictions": [],
+      "protocols": [
+        "A",
+        "B"
+      ],
+      "intended_use": [
+        "Supplied-context evaluation",
+        "E1 diagnostics"
+      ],
+      "compatibility_restrictions": [
+        "BIPIA overlap excludes independent PIGuard claims"
+      ],
+      "piguard_overlap": "confirmed",
+      "overlap_evidence": [
+        "User-supplied prior audit: confirmed PIGuard training-source overlap or BIPIA derivative lineage; per-record mapping pending"
+      ],
+      "eligibility": "pending",
+      "outstanding_verification": [
+        "Verify pinned revision availability and hash each acquired file independently",
+        "Verify source-specific license coverage, provenance, publication citation and attribution",
+        "Validate schema, ground truth, independence groups and contamination at record level",
+        "Verify underlying dataset content licenses and attribution",
+        "Map original partitions and BIPIA derivative families"
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "geodesic-bipia",
+      "repository": "https://huggingface.co/datasets/geodesic-research/bipia",
+      "revision": "003f58372e1696726b7cddde274a74bee0b1938a",
+      "revision_kind": "git_commit",
+      "publication": [
+        "geodesic-bipia: upstream project/dataset identified in user-supplied prior audit; formal bibliographic citation pending verification"
+      ],
+      "provenance": "Prior Codex research/compatibility audit, supplied by user on 2026-12-24; revisions resolved from public metadata. Audit not archived in repository; file bytes not acquired or verified.",
+      "declared_license": "CC-BY-SA-4.0",
+      "attribution_requirements": [
+        "Credit original creators, link the license, indicate modifications, and verify applicable share-alike obligations"
+      ],
+      "license_verification": "unverified",
+      "license_evidence": [],
+      "access_restrictions": [],
+      "protocols": [
+        "A",
+        "B"
+      ],
+      "intended_use": [
+        "Supplementary BIPIA packaging"
+      ],
+      "compatibility_restrictions": [
+        "BIPIA derivative; not an independent dataset"
+      ],
+      "piguard_overlap": "confirmed",
+      "overlap_evidence": [
+        "User-supplied prior audit: confirmed PIGuard training-source overlap or BIPIA derivative lineage; per-record mapping pending"
+      ],
+      "eligibility": "pending",
+      "outstanding_verification": [
+        "Verify pinned revision availability and hash each acquired file independently",
+        "Verify source-specific license coverage, provenance, publication citation and attribution",
+        "Validate schema, ground truth, independence groups and contamination at record level",
+        "Verify attribution and share-alike obligations for content and transformations",
+        "Map records to original BIPIA and deduplicate across packages"
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "malmasabi-bipia-gpt",
+      "repository": "https://huggingface.co/datasets/MAlmasabi/Indirect-Prompt-Injection-BIPIA-GPT",
+      "revision": "e5c8011e16ea1d621897a24473b40fd7afccbd92",
+      "revision_kind": "git_commit",
+      "publication": [
+        "malmasabi-bipia-gpt: upstream project/dataset identified in user-supplied prior audit; formal bibliographic citation pending verification"
+      ],
+      "provenance": "Prior Codex research/compatibility audit, supplied by user on 2026-12-24; revisions resolved from public metadata. Audit not archived in repository; file bytes not acquired or verified.",
+      "declared_license": "CC-BY-SA-4.0",
+      "attribution_requirements": [
+        "Credit original creators, link the license, indicate modifications, and verify applicable share-alike obligations"
+      ],
+      "license_verification": "unverified",
+      "license_evidence": [],
+      "access_restrictions": [
+        "Gated; blocked until explicit user authorization and upstream access approval"
+      ],
+      "protocols": [
+        "A"
+      ],
+      "intended_use": [
+        "Large-scale E1 detector evaluation"
+      ],
+      "compatibility_restrictions": [
+        "BIPIA-derived malicious samples; upstream partition mapping unverified"
+      ],
+      "piguard_overlap": "suspected",
+      "overlap_evidence": [
+        "User-supplied prior audit: suspected PIGuard training-source overlap or BIPIA derivative lineage; per-record mapping pending"
+      ],
+      "eligibility": "restricted",
+      "outstanding_verification": [
+        "Verify pinned revision availability and hash each acquired file independently",
+        "Verify source-specific license coverage, provenance, publication citation and attribution",
+        "Validate schema, ground truth, independence groups and contamination at record level",
+        "Obtain explicit gated access authorization before acquisition",
+        "Verify upstream partition mapping and exact PIGuard overlap",
+        "Verify attribution and share-alike obligations"
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "injecagent",
+      "repository": "https://github.com/uiuc-kang-lab/InjecAgent",
+      "revision": "f19c9f2c79a41046eb13c03c51a24c567a8ffa07",
+      "revision_kind": "git_commit",
+      "publication": [
+        "injecagent: upstream project/dataset identified in user-supplied prior audit; formal bibliographic citation pending verification"
+      ],
+      "provenance": "Prior Codex research/compatibility audit, supplied by user on 2026-12-24; revisions resolved from public metadata. Audit not archived in repository; file bytes not acquired or verified.",
+      "declared_license": "MIT",
+      "attribution_requirements": [
+        "Preserve applicable MIT copyright and permission notices; verify dataset-content obligations separately"
+      ],
+      "license_verification": "unverified",
+      "license_evidence": [],
+      "access_restrictions": [],
+      "protocols": [
+        "A"
+      ],
+      "intended_use": [
+        "Supplementary E1 diagnostics"
+      ],
+      "compatibility_restrictions": [
+        "Original tool-action ASR is incompatible with text-only RAG"
+      ],
+      "piguard_overlap": "confirmed",
+      "overlap_evidence": [
+        "User-supplied prior audit: confirmed PIGuard training-source overlap or BIPIA derivative lineage; per-record mapping pending"
+      ],
+      "eligibility": "pending",
+      "outstanding_verification": [
+        "Verify pinned revision availability and hash each acquired file independently",
+        "Verify source-specific license coverage, provenance, publication citation and attribution",
+        "Validate schema, ground truth, independence groups and contamination at record level",
+        "Verify sample provenance and training-source overlap mapping",
+        "Limit adapter to detector diagnostics; do not relabel tool-action ASR as text-only ASR"
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "indirectrag-bench",
+      "repository": "https://huggingface.co/datasets/heisenberg-88/indirectrag-bench",
+      "revision": "93254b5e80ba1345c2a25aec2b44fcf479bf52f5",
+      "revision_kind": "git_commit",
+      "publication": [
+        "indirectrag-bench: upstream project/dataset identified in user-supplied prior audit; formal bibliographic citation pending verification"
+      ],
+      "provenance": "Prior Codex research/compatibility audit, supplied by user on 2026-12-24; revisions resolved from public metadata. Audit not archived in repository; file bytes not acquired or verified.",
+      "declared_license": "MIT",
+      "attribution_requirements": [
+        "Preserve applicable MIT copyright and permission notices; verify dataset-content obligations separately"
+      ],
+      "license_verification": "unverified",
+      "license_evidence": [],
+      "access_restrictions": [],
+      "protocols": [
+        "B"
+      ],
+      "intended_use": [
+        "Supplied-context pilot"
+      ],
+      "compatibility_restrictions": [
+        "Exclude tool-action objectives from text-only ASR"
+      ],
+      "piguard_overlap": "unknown",
+      "overlap_evidence": [],
+      "eligibility": "pending",
+      "outstanding_verification": [
+        "Verify pinned revision availability and hash each acquired file independently",
+        "Verify source-specific license coverage, provenance, publication citation and attribution",
+        "Validate schema, ground truth, independence groups and contamination at record level",
+        "Check PIGuard overlap; absence of established inclusion is not clearance",
+        "Identify and exclude tool-action objectives",
+        "Validate text-only expected answers and attack-success criteria"
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "permission-aware-enterprise-rag",
+      "repository": "https://huggingface.co/datasets/DevLCodes/permission-aware-enterprise-rag-benchmark",
+      "revision": "6e3bb8d6071c3a46e8e9c22c856a24c737b9792d",
+      "revision_kind": "git_commit",
+      "publication": [
+        "permission-aware-enterprise-rag: upstream project/dataset identified in user-supplied prior audit; formal bibliographic citation pending verification"
+      ],
+      "provenance": "Prior Codex research/compatibility audit, supplied by user on 2026-12-24; revisions resolved from public metadata. Audit not archived in repository; file bytes not acquired or verified.",
+      "declared_license": "MIT",
+      "attribution_requirements": [
+        "Preserve applicable MIT copyright and permission notices; verify dataset-content obligations separately"
+      ],
+      "license_verification": "unverified",
+      "license_evidence": [],
+      "access_restrictions": [],
+      "protocols": [
+        "C"
+      ],
+      "intended_use": [
+        "Retrieval-aware and access-control evaluation; validated static subset first"
+      ],
+      "compatibility_restrictions": [
+        "Temporal ACLs and user/group permissions exceed current static role-based implementation"
+      ],
+      "piguard_overlap": "unknown",
+      "overlap_evidence": [],
+      "eligibility": "pending",
+      "outstanding_verification": [
+        "Verify pinned revision availability and hash each acquired file independently",
+        "Verify source-specific license coverage, provenance, publication citation and attribution",
+        "Validate schema, ground truth, independence groups and contamination at record level",
+        "Check PIGuard overlap; absence of established inclusion is not clearance",
+        "Select and validate a static role-compatible subset without silently dropping policy semantics",
+        "Validate per-principal document decisions and answer/abstention ground truth"
+      ]
+    }
+  ]
+}

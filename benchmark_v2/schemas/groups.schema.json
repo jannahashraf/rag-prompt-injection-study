@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://benchmark-v2.invalid/schemas/groups.schema.json",
+  "type": "object",
+  "properties": {
+    "document_family_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "scenario_group_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "template_group_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "clean_parent_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "upstream_partition": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "partition": {
+      "type": "string",
+      "enum": [
+        "train",
+        "development",
+        "test",
+        "quarantine"
+      ]
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "validated",
+        "rejected"
+      ]
+    },
+    "contamination_status": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "suspected",
+        "confirmed",
+        "cleared"
+      ]
+    }
+  },
+  "required": [
+    "document_family_id",
+    "scenario_group_id",
+    "template_group_id",
+    "clean_parent_id",
+    "upstream_partition",
+    "partition",
+    "validation_status",
+    "contamination_status"
+  ],
+  "additionalProperties": false
+}

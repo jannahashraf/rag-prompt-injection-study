@@ -1,0 +1,38 @@
+{
+  "foundation_initial": {
+    "passed": 34
+  },
+  "construction_final": {
+    "passed": 57,
+    "command": "python -B -m unittest discover -s benchmark_v2/tests -v",
+    "log": "benchmark_v2/artifacts/logs/construction_tests.log"
+  },
+  "historical_regression": {
+    "passed": 230,
+    "failed": 1,
+    "subtests_passed": 282,
+    "command": "python -B -m pytest -q tests",
+    "failure": "tests/test_e1_config.py::LoaderTests::test_baseline_preserved_and_detached",
+    "reason": "Test expects llama3.1:8b; committed baseline specifies llama3.2:3b",
+    "reproduced_on_clean_HEAD_archive": true,
+    "HEAD": "3c7fb2cd75b53426e46611df4686626658aa3e0a",
+    "log": "benchmark_v2/artifacts/logs/regression_tests.log"
+  },
+  "inference_run": false,
+  "vector_index_built": false,
+  "resumed_verification": {
+    "date": "2026-12-25",
+    "construction_tests_passed": 57,
+    "historical_tests_passed": 230,
+    "historical_tests_failed": 1,
+    "historical_subtests_passed": 282,
+    "acquisition_hardening": "Require SHA-256, explicit nonnegative integer byte size, and nonempty license evidence before acquisition.",
+    "resource_cleanup": "Manifest counting closes input streams.",
+    "full_rebuild": "passed",
+    "artifact_verification": "passed",
+    "artifact_verification_errors": [],
+    "offline_acquisition": "five benchmark sources and PIGuard audit verified; BIPIA-GPT gated",
+    "build_log": "benchmark_v2/artifacts/logs/resumed_build.log",
+    "verification_log": "benchmark_v2/artifacts/logs/resumed_verify.log"
+  }
+}

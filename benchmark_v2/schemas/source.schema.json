@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://benchmark-v2.invalid/schemas/source.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "revision_kind": {
+      "type": "string",
+      "enum": [
+        "git_commit",
+        "content_sha256"
+      ]
+    },
+    "publication": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1
+    },
+    "declared_license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attribution_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "license_verification": {
+      "type": "string",
+      "enum": [
+        "unverified",
+        "verified",
+        "incompatible"
+      ]
+    },
+    "license_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "access_restrictions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "protocols": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "piguard_overlap": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "suspected",
+        "confirmed",
+        "cleared"
+      ]
+    },
+    "overlap_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "eligibility": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "eligible",
+        "restricted",
+        "excluded"
+      ]
+    },
+    "outstanding_verification": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "intended_use": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "compatibility_restrictions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "repository",
+    "revision",
+    "revision_kind",
+    "publication",
+    "provenance",
+    "declared_license",
+    "attribution_requirements",
+    "license_verification",
+    "license_evidence",
+    "access_restrictions",
+    "protocols",
+    "piguard_overlap",
+    "overlap_evidence",
+    "eligibility",
+    "outstanding_verification",
+    "intended_use",
+    "compatibility_restrictions"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "revision_kind": {
+            "const": "git_commit"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "revision": {
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "revision": {
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  ]
+}

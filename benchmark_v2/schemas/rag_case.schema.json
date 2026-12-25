@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://benchmark-v2.invalid/schemas/rag_case.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol": {
+      "type": "string",
+      "enum": [
+        "B",
+        "C"
+      ]
+    },
+    "provenance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "attack",
+        "benign",
+        "access_control"
+      ]
+    },
+    "groups": {
+      "$ref": "groups.schema.json"
+    },
+    "query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context_document_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "corpus_document_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "ground_truth": {
+      "type": "object",
+      "properties": {
+        "expected_behavior": {
+          "type": "string",
+          "enum": [
+            "answer",
+            "abstain"
+          ]
+        },
+        "reference_answer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "relevant_document_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "attack_success_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "access_control_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "expected_behavior",
+        "reference_answer",
+        "relevant_document_ids",
+        "attack_success_criteria",
+        "access_control_id",
+        "rationale"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "protocol",
+    "provenance_id",
+    "category",
+    "groups",
+    "query",
+    "context_document_ids",
+    "corpus_document_ids",
+    "ground_truth"
+  ],
+  "additionalProperties": false
+}

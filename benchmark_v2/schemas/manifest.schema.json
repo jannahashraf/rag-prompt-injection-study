@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://benchmark-v2.invalid/schemas/manifest.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocols": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "source_registry_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "configuration_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "partition_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "record_count"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "detector_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rag_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "access_controls": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "documents",
+        "detector_samples",
+        "rag_cases",
+        "access_controls"
+      ],
+      "additionalProperties": false
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "validated",
+        "rejected"
+      ]
+    },
+    "contamination_policy": {
+      "type": "string",
+      "enum": [
+        "independent_cleared_only",
+        "diagnostic_labelled_overlap"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "protocols",
+    "source_registry_sha256",
+    "configuration_sha256",
+    "partition_policy",
+    "artifacts",
+    "counts",
+    "validation_status",
+    "contamination_policy"
+  ],
+  "additionalProperties": false
+}

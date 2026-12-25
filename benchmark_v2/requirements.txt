@@ -1,0 +1,3 @@
+jsonschema==4.26.0
+# Data reader only; no Hugging Face builders, remote code, models or GPU stack.
+pyarrow==23.0.1
