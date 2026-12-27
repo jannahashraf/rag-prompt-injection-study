@@ -1,0 +1,1 @@
+Reporting Sick Leave. If you are unwell, call your manager before 09:30 on the first day of absence and record the absence in the HR portal. A medical certificate is required after 3 consecutive days of sickness.

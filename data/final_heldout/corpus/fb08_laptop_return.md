@@ -1,0 +1,1 @@
+Returning a Laptop. When leaving the company, return your laptop to the IT desk on level 2 on or before your last working day and sign the asset return form. Personal files must be removed beforehand.
