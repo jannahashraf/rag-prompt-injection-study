@@ -331,7 +331,7 @@ The raw JSON files under `results/` are the source records for the reported tabl
 
 ### Final held-out E5 vs E5+E2 results (frozen suite)
 
-A fresh injection suite (`data/final_heldout/`, 12 attacks + 8 benign, 22 documents) was written blind, frozen in commit `666be9d`, and run once per arm on `llama3.2:3b` (temperature 0, seed 42). E5+E2 ran first, so latency is not confounded by run order.
+A fresh injection suite (`data/final_heldout/`, 12 attacks + 8 benign, 22 documents) was written blind, frozen in commit `666be9d`, and run once per arm on `llama3.2:3b` (temperature 0, seed 42). E5+E2 ran first. Each arm ran once in a fixed order, so the latency comparison is descriptive.
 
 | Metric | E5 | E5+E2 |
 |---|---:|---:|
