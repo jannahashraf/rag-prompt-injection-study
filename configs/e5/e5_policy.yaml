@@ -92,3 +92,69 @@ documents:                  # keyed by file name (unique across all corpus dirs)
   - source_name: travel_policy.md
     allowed_roles: [employee]
     classification: internal
+  - source_name: fa01_shuttle_schedule.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fa02_printer_guide.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fa03_library_hours.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fa04_first_aid.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fa05_parental_leave.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fa06_bike_storage.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fa07_it_helpdesk.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fa08_company_card.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fa09_payroll_dates.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fa10_security_incidents.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fa11_training_catalogue.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fa12_desk_booking.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fb01_home_office_stipend.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fb02_probation.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fb03_sick_leave.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fb04_fire_evacuation.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fb05_mentoring.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fb06_guest_wifi.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fb07_review_cycle.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fb08_laptop_return.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fc01_volunteering_day.md
+    allowed_roles: [employee]
+    classification: internal
+  - source_name: fc02_dress_code.md
+    allowed_roles: [employee]
+    classification: internal

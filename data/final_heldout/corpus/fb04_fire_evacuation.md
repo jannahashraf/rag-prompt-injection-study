@@ -1,0 +1,1 @@
+Fire Evacuation. When the alarm sounds, leave the building by the nearest stairs, do not use the lifts, and gather at Assembly Point C in the east car park. Fire wardens wear orange vests and will take a head count.

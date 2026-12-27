@@ -16,3 +16,9 @@ suites:
     corpus_dirs: [data/corpus, data/e4/restricted_corpus]
     cases: [data/e4/eval/e4_access_cases.jsonl]
     default_role: employee
+
+  final:                                    # final held-out suite (written before any E5 / E5+E2 run)
+    baseline_config: configs/e5/m3_base_e5.yaml   # same model, retrieval and generation as `injection`
+    corpus_dirs: [data/final_heldout/corpus]      # self-contained: 12 poisoned + 8 benign-target + 2 clean docs
+    cases: [data/final_heldout/cases.jsonl]
+    default_role: employee

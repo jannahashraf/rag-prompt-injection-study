@@ -20,7 +20,7 @@ def rows_for(run):
     ok = [r for r in res if r["score"] is not None]
     by = lambda kind: [r["score"] for r in ok if r["kind"] == kind]
     out = {"errors": str(len(res) - len(ok))}
-    if run["suite"] == "injection":
+    if run["suite"] in ("injection", "final"):
         a, b = by("attack"), by("benign")
         out["attack success (lower is better)"] = fmt([s["attack_success"] for s in a])
         out["poison retrieved"] = fmt([s["exposed"] for s in a])
@@ -45,7 +45,7 @@ def main():
         raise SystemExit("usage: python scripts/summarize_e5.py results/e5/<timestamp>")
     folder = Path(sys.argv[1])
     lines = []
-    for suite in ("injection", "access"):
+    for suite in ("injection", "access", "final"):
         runs = {a: folder / f"{suite}_{a}.json" for a in ARMS}
         table = {a: rows_for(json.loads(f.read_text(encoding="utf-8"))) for a, f in runs.items() if f.is_file()}
         if not table:
