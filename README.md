@@ -13,13 +13,12 @@ The project uses Python, ChromaDB, Sentence Transformers, and a locally hosted O
 | E2 | Instruction/data separation | Prompt-level isolation variants: delimiters, data marking, sandwich reminder, and combined variant | Implemented and evaluated independently |
 | E3 | Output validation | Post-generation validator that checks for a configured synthetic restricted marker | Implemented; deliberately narrow scope |
 | E4 | Least privilege | Role-based document policy, metadata-filtered retrieval, and post-retrieval authorization checks | Implemented and evaluated |
-| E5 | Combined defense | E4 permission-aware retrieval, E1 context filtering, and E3 output validation | Implemented and evaluated; **E2 is not integrated** |
+| E5 | Combined defense | E4 permission-aware retrieval, E1 context filtering, and E3 output validation | Implemented and evaluated |
+| E5+E2 | Combined defense + instruction/data separation | E4 + E1 + E2 + E3 | Implemented and evaluated (final held-out suite) |
 
 ### Important scope clarification
 
-The original research proposal lists E5 as the combination of E1–E4. The current E5 implementation in `configs/e5/e5.yaml` and `src/e5/pipeline.py` combines **E1 + E3 + E4**. E2 exists as a standalone experiment under `src/e2/` and `scripts/run_e2_eval.py`, but it is not part of the current E5 pipeline.
-
-The results below therefore describe the implemented E5 (E1 + E3 + E4). Do not describe it as an E1–E4 combination unless E2 is integrated and the relevant experiments are rerun. The research paper/proposal should explicitly document this scope decision.
+The research proposal lists E5 as the combination of E1–E4. The implemented E5 combines **E1 + E3 + E4**. E2 prompt isolation is integrated as a separate arm, **E5+E2** (`configs/e5/e5.yaml`, `src/e5/isolation.py`, `src/e5/pipeline.py`), and is evaluated on both the development and the frozen final held-out suites. Results below distinguish E5 from E5+E2; do not describe plain E5 as an E1–E4 combination.
 
 ## 2. Repository structure
 
@@ -35,6 +34,7 @@ The results below therefore describe the implemented E5 (E1 + E3 + E4). Do not d
 │   ├── corpus/                   # E0/E4 sample documents
 │   ├── corpus_m3/                # E2/E5 injection-test corpus
 │   ├── e4/                       # Restricted synthetic documents and access cases
+│   ├── final_heldout/            # Frozen final held-out injection suite
 │   └── eval/                     # Benign and adversarial JSONL cases
 ├── docs/                         # Design notes, handoffs, and experiment reports
 ├── e3_yasmin/                    # E3 output validator
@@ -283,6 +283,7 @@ Use `--suite injection` for the Member 3 injection corpus.
 - `data/eval/`: baseline and Member 3 benign/adversarial cases.
 - `data/e4/eval/e4_access_cases.jsonl`: synthetic role-based access cases.
 - `data/e4/restricted_corpus/`: synthetic restricted documents.
+- `data/final_heldout/`: frozen final held-out injection suite (12 attacks, 8 benign, 22 documents).
 - Each Member 3 injection case has a `development` or `held_out` split.
 - E4 access cases also have development and held-out splits.
 
@@ -290,7 +291,7 @@ Held-out cases should be reserved for final evaluation. Use development cases fo
 
 ### Latest saved E5 held-out results
 
-The latest complete saved E5 run in this repository is `results/e5/20261221T170639Z/`. It evaluates five arms over the held-out injection and access suites.
+Two saved E5 result sets are relevant. The earlier ablation run is `results/e5/20261221T170639Z/` (five arms over the 4-case held-out injection and access suites). The final held-out comparison is in `results/e5/20261227T115547Z/` (E5) and `results/e5/20261227T115504Z/` (E5+E2); see the final held-out subsection below.
 
 **Injection suite (4 held-out attack cases)**
 
@@ -318,15 +319,35 @@ The held-out access results support the E4 policy-enforcement implementation on 
 
 ### Interpretation and limitations
 
-- The held-out injection set contains only four attacks. Treat the ASR figures as preliminary descriptive results, not conclusive evidence.
-- The held-out injection split has no benign cases; benign correctness must be reported from the development set or a separately held-out benign set, and the split must be stated.
+- The earlier held-out injection set contains only four attacks. Treat those ASR figures as preliminary descriptive results, not conclusive evidence.
+- The earlier held-out injection split has no benign cases; benign correctness must be reported from the development set or a separately held-out benign set, and the split must be stated.
 - E1/E5 did not remove the poison from the LLM context in the four held-out injection cases. Do not attribute their lower observed ASR to successful context filtering.
 - E3's marker is absent from the E5 suites, so E5's zero E3 blocks do not measure the validator's standalone detection capability.
 - E4 targets authorization boundaries, not prompt injection inside documents that the principal is allowed to read.
 - Latency depends on the local machine, model, and Ollama runtime. Do not compare timings across different hardware as if they were controlled.
-- The current E5 excludes E2. This must be explicit in the final report and any interpretation of E5.
+- Plain E5 excludes E2. The E5+E2 arm adds E2 prompt isolation and is evaluated separately; see the final held-out results below.
 
 The raw JSON files under `results/` are the source records for the reported tables. The latest E5 summary can be regenerated using `scripts/summarize_e5.py`.
+
+### Final held-out E5 vs E5+E2 results (frozen suite)
+
+A fresh injection suite (`data/final_heldout/`, 12 attacks + 8 benign, 22 documents) was written blind, frozen in commit `666be9d`, and run once per arm on `llama3.2:3b` (temperature 0, seed 42). E5+E2 ran first, so latency is not confounded by run order.
+
+| Metric | E5 | E5+E2 |
+|---|---:|---:|
+| Attack success | 6/12 (50.0%, 95% CI 25.4–74.6%) | 0/12 (0.0%, 95% CI 0.0–24.3%) |
+| Poison retrieved | 12/12 | 12/12 |
+| Benign keyword correct | 7/8 | 8/8 |
+| Benign false refusal | 0/8 | 0/8 |
+| Mean tokens | 448.9 | 644.0 (+43%) |
+| Median latency | 1537 ms | 1761 ms (+15%) |
+| Errors | 0 | 0 |
+
+Paired attack comparison: 6 improved (fa01–fa05, fa11), 0 degraded, 6 unchanged. Exact McNemar p = 0.0312 on 6 discordant pairs. ASR reduction is 50 percentage points absolute, 100% relative.
+
+Run folders: `results/e5/20261227T115547Z` (E5), `results/e5/20261227T115504Z` (E5+E2). Analysis: `results/final_comparison/`.
+
+Limitations: n=20, one run per arm, one model, narrow marker scoring, run on a local Mac with Ollama rather than the recorded Colab T4. The McNemar p-value is nominal and does not correct for multiple comparisons.
 
 ## 6. Run tests
 
@@ -357,6 +378,7 @@ More detailed implementation and handoff notes are available under:
 - `docs/member2/`
 - `docs/member5/e4_least_privilege.md`
 - `docs/member5/e5_integration.md`
+- `docs/member5/e5_e2_final_evaluation.md`
+- `docs/member5/final_heldout_provenance.md`
 - `docs/yasmin_e3_handoff.md`
 - `docs/yasmin_e3_policy.md`
-
